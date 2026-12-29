@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <meta name="theme-color" content="#2c4a6e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="古文単語帳" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icon-192.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png?v=2" />
   <title>古文単語帳 完全版（p.6〜p.35 全1,084語）</title>
   <style>
     :root {
@@ -918,6 +926,10 @@
         </div>
       </div>
 
+      <div class="card" style="padding:12px 16px;">
+        <button class="btn btn-primary" id="btn-open-editor" style="width:100%;">✏️ 単語を編集する</button>
+      </div>
+
       <!-- Target Filter -->
       <div class="card">
         <h2 class="section-title">1. 対象語の選択</h2>
@@ -996,6 +1008,21 @@
         </div>
       </div>
 
+    </section>
+
+    <!-- ==================== WORD EDITOR VIEW ==================== -->
+    <section id="view-editor" class="view-section">
+      <div class="quiz-topbar">
+        <button class="btn btn-sm" id="btn-editor-back">← 出題設定へ</button>
+        <div style="font-size:13px;font-weight:700;">単語の編集</div>
+      </div>
+      <div class="card">
+        <h2 class="section-title">古文単語を検索して修正</h2>
+        <p style="font-size:12px;color:var(--ink-muted);margin-top:0;">古語・品詞・意味・注記を編集できます。保存すると、この端末のブラウザに自動保存されます。</p>
+        <input type="search" id="word-edit-search" class="input-box" placeholder="古語・意味・品詞で検索..." />
+        <div id="word-edit-count" style="font-size:12px;color:var(--ink-muted);margin:10px 0;">検索結果を表示します。</div>
+        <div id="word-edit-results"></div>
+      </div>
     </section>
 
     <!-- ==================== 2. QUIZ VIEW ==================== -->
@@ -2330,6 +2357,11 @@ const PAGE_GROUPS = [
   { id: "31-35", label: "p.31〜35", min: 31, max: 35 }
 ];
 
+// ユーザーによる単語修正（端末内に保存）
+const WORD_EDIT_STORAGE_KEY = "kobun_tango_1084_word_edits_v1";
+let WORD_OVERRIDES = {};
+try { WORD_OVERRIDES = JSON.parse(localStorage.getItem(WORD_EDIT_STORAGE_KEY) || "{}") || {}; } catch (e) { WORD_OVERRIDES = {}; }
+
 // 各語の正規化オブジェクト配列
 const WORDS = WORDS_DATA.map((d, idx) => {
   const rowChar = d[0];
@@ -2341,10 +2373,15 @@ const WORDS = WORDS_DATA.map((d, idx) => {
   const bookPage = d[6];
   const note = d[7] || "";
   const id = `${indexPage}_${word}_${bookPage}`;
+  const edit = WORD_OVERRIDES[idx] || {};
+  const editedWord = edit.word ?? word;
+  const editedPos = edit.pos ?? pos;
+  const editedMeaning = edit.meaning ?? meaning;
+  const editedNote = edit.note ?? note;
   const bookPages = String(bookPage).split("・").map(s => s.trim()).filter(Boolean);
   return {
     idx, id, rowChar, gojuon: CHAR_TO_ROW[rowChar] || "あ",
-    indexPage, num, word, pos, meaning, bookPage, bookPages, note
+    indexPage, num, word: editedWord, pos: editedPos, meaning: editedMeaning, bookPage, bookPages, note: editedNote
   };
 });
 
@@ -3263,12 +3300,63 @@ function getBackupJson() {
 }
 
 // ============================================================================
+// 単語編集
+// ============================================================================
+function renderWordEditor() {
+  const q = (document.getElementById("word-edit-search")?.value || "").trim().toLowerCase();
+  const results = q ? WORDS.filter(w => [w.word, w.pos, w.meaning, w.note].some(v => String(v || "").toLowerCase().includes(q))) : [];
+  const shown = results.slice(0, 40);
+  document.getElementById("word-edit-count").textContent = q ? `${results.length}語が見つかりました（最大40語を表示）` : "検索語を入力してください。";
+  document.getElementById("word-edit-results").innerHTML = shown.map(w => `
+    <div class="card word-edit-card" data-word-idx="${w.idx}" style="padding:14px;margin-bottom:12px;">
+      <div style="font-size:12px;color:var(--ink-muted);margin-bottom:8px;">索引 p.${w.indexPage} ／ 掲載 p.${escapeHtml(w.bookPage)} ／ ${w.num ? `番号 ${w.num}` : "番号なし"}</div>
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">古語</label>
+      <input class="input-box" data-field="word" value="${escapeHtml(w.word)}" style="margin-bottom:8px;" />
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">品詞</label>
+      <input class="input-box" data-field="pos" value="${escapeHtml(w.pos)}" style="margin-bottom:8px;" />
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">意味</label>
+      <textarea class="input-box" data-field="meaning" rows="2" style="margin-bottom:8px;">${escapeHtml(w.meaning)}</textarea>
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">注記</label>
+      <textarea class="input-box" data-field="note" rows="2" style="margin-bottom:10px;">${escapeHtml(w.note)}</textarea>
+      <button class="btn btn-primary btn-save-word-edit" style="width:100%;">この単語を保存</button>
+    </div>`).join("");
+}
+
+function saveWordEdit(card) {
+  const idx = Number(card.dataset.wordIdx);
+  const w = WORDS.find(item => item.idx === idx);
+  if (!w) return;
+  const value = field => card.querySelector(`[data-field="${field}"]`).value.trim();
+  const updated = { word: value("word"), pos: value("pos"), meaning: value("meaning"), note: value("note") };
+  if (!updated.word || !updated.meaning) { showToast("古語と意味は空欄にできません"); return; }
+  WORD_OVERRIDES[idx] = updated;
+  try { localStorage.setItem(WORD_EDIT_STORAGE_KEY, JSON.stringify(WORD_OVERRIDES)); }
+  catch (e) { showToast("保存できませんでした。ブラウザの保存容量を確認してください"); return; }
+  w.word = updated.word; w.pos = updated.pos; w.meaning = updated.meaning; w.note = updated.note;
+  showToast("単語を保存しました");
+  renderWordEditor();
+  updateHeaderAndBadges();
+}
+
+// ============================================================================
 // イベント登録
 // ============================================================================
 function bindEvents() {
   // Bottom nav
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => switchView(btn.dataset.nav));
+  });
+
+  document.getElementById("btn-open-editor").addEventListener("click", () => {
+    document.getElementById("word-edit-search").value = "";
+    renderWordEditor();
+    switchView("editor");
+  });
+  document.getElementById("btn-editor-back").addEventListener("click", () => switchView("home"));
+  document.getElementById("word-edit-search").addEventListener("input", renderWordEditor);
+  document.getElementById("word-edit-results").addEventListener("click", e => {
+    const btn = e.target.closest(".btn-save-word-edit");
+    if (btn) saveWordEdit(btn.closest(".word-edit-card"));
   });
 
   // Launch buttons
