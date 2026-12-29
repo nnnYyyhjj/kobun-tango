@@ -3,13 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-
-  <meta name="theme-color" content="#2c4a6e" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="古文単語帳" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
   <title>古文単語帳 完全版（p.6〜p.35 全1,084語）</title>
   <style>
     :root {
@@ -2361,6 +2354,16 @@ const WORD_EDIT_STORAGE_KEY = "kobun_tango_1084_word_edits_v1";
 let WORD_OVERRIDES = {};
 try { WORD_OVERRIDES = JSON.parse(localStorage.getItem(WORD_EDIT_STORAGE_KEY) || "{}") || {}; } catch (e) { WORD_OVERRIDES = {}; }
 
+// 古語欄だけ小書き仮名を大書きに統一する（現代語訳・注記などには適用しない）
+function normalizeClassicalWord(value) {
+  return String(value ?? "").replace(/[ぁぃぅぇぉゃゅょっゎゕゖァィゥェォャュョッヮヵヶ]/g, ch => ({
+    "ぁ":"あ","ぃ":"い","ぅ":"う","ぇ":"え","ぉ":"お",
+    "ゃ":"や","ゅ":"ゆ","ょ":"よ","っ":"つ","ゎ":"わ","ゕ":"か","ゖ":"け",
+    "ァ":"ア","ィ":"イ","ゥ":"ウ","ェ":"エ","ォ":"オ",
+    "ャ":"ヤ","ュ":"ユ","ョ":"ヨ","ッ":"ツ","ヮ":"ワ","ヵ":"カ","ヶ":"ケ"
+  })[ch] || ch);
+}
+
 // 各語の正規化オブジエクト配列
 const WORDS = WORDS_DATA.map((d, idx) => {
   const rowChar = d[0];
@@ -2373,7 +2376,7 @@ const WORDS = WORDS_DATA.map((d, idx) => {
   const note = d[7] || "";
   const id = `${indexPage}_${word}_${bookPage}`;
   const edit = WORD_OVERRIDES[idx] || {};
-  const editedWord = edit.word ?? word;
+  const editedWord = normalizeClassicalWord(edit.word ?? word);
   const editedPos = edit.pos ?? pos;
   const editedMeaning = edit.meaning ?? meaning;
   const editedNote = edit.note ?? note;
@@ -3326,7 +3329,7 @@ function saveWordEdit(card) {
   const w = WORDS.find(item => item.idx === idx);
   if (!w) return;
   const value = field => card.querySelector(`[data-field="${field}"]`).value.trim();
-  const updated = { word: value("word"), pos: value("pos"), meaning: value("meaning"), note: value("note") };
+  const updated = { word: normalizeClassicalWord(value("word")), pos: value("pos"), meaning: value("meaning"), note: value("note") };
   if (!updated.word || !updated.meaning) { showToast("古語と意味は空欄にできません"); return; }
   WORD_OVERRIDES[idx] = updated;
   try { localStorage.setItem(WORD_EDIT_STORAGE_KEY, JSON.stringify(WORD_OVERRIDES)); }
@@ -3606,14 +3609,6 @@ window.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   updateHeaderAndBadges();
 });
-</script>
-
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker registration failed:', err));
-  });
-}
 </script>
 </body>
 </html>
