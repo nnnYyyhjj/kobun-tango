@@ -1,0 +1,3619 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <meta name="theme-color" content="#2c4a6e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="古文単語帳" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>古文単語帳 完全版（p.6〜p.35 全1,084語）</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --bg-sub: #f2ede3;
+      --card: #ffffff;
+      --ink: #1f242b;
+      --ink-muted: #5a6270;
+      --ink-light: #88919e;
+      --border: #e3dcd0;
+      --border-strong: #cfc5b4;
+      --indigo: #2c4a6e;
+      --indigo-dark: #1e3550;
+      --indigo-soft: #eaf0f6;
+      --vermilion: #b84233;
+      --vermilion-soft: #faecea;
+      --jade: #2e6b4e;
+      --jade-soft: #e8f3ee;
+      --gold: #c78b24;
+      --gold-soft: #fdf5e6;
+      --shadow-sm: 0 2px 6px rgba(31, 36, 43, 0.05);
+      --shadow-md: 0 6px 20px rgba(31, 36, 43, 0.08);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    /* Sticky Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--indigo);
+      color: #fff;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .dot-jade {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--jade);
+    }
+
+    .dot-gold {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Bottom Navigation */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      padding: 4px 2px;
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .nav-btn.active {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Sections & Cards */
+    .view-section {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Buttons & Chips */
+    .btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:hover { background: var(--bg-sub); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--indigo-dark); }
+
+    .btn-jade {
+      background: var(--jade);
+      border-color: var(--jade);
+      color: #ffffff;
+    }
+    .btn-jade:hover { filter: brightness(0.94); }
+
+    .btn-vermilion {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #ffffff;
+    }
+    .btn-vermilion:hover { filter: brightness(0.94); }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--ink-muted);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      min-height: 42px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .chip.selected {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+
+    .chip.chip-note.selected {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+
+    .chip .badge {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(31, 36, 43, 0.08);
+      color: inherit;
+    }
+
+    .chip.selected .badge {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Scope Tabs */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--bg-sub);
+      padding: 5px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+    }
+
+    .sub-tab {
+      min-height: 40px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sub-tab.active {
+      background: var(--card);
+      color: var(--indigo);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gojuon-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .gojuon-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .page-single-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    /* Launch Panel */
+    .launch-panel {
+      background: linear-gradient(135deg, #2c4a6e 0%, #1e3550 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+    }
+
+    .launch-count-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .launch-count {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .launch-count span {
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.85;
+      margin-left: 4px;
+    }
+
+    .launch-actions {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .launch-actions { grid-template-columns: 1fr; }
+    }
+
+    .btn-launch-main {
+      background: #ffffff;
+      color: var(--indigo);
+      border: none;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .btn-launch-main:hover { background: #f0f4f8; }
+
+    .btn-launch-sub {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .btn-launch-sub:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Tags & Note Callout */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-sub);
+      color: var(--ink-muted);
+    }
+
+    .tag-num { background: var(--indigo); color: #ffffff; }
+    .tag-pos { background: var(--indigo-soft); color: var(--indigo); }
+    .tag-page { background: var(--bg-sub); color: var(--ink-muted); }
+    .tag-mastered { background: var(--jade-soft); color: var(--jade); }
+    .tag-note { background: var(--gold-soft); color: #9a6912; border: 1px solid #ebd096; }
+
+    .note-callout {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-soft);
+      border: 1px solid #e7c986;
+      color: #7c5209;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .star-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink-light);
+      font-size: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .star-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Quiz View */
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: var(--bg-sub);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--indigo);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-prompt-box {
+      text-align: center;
+      padding: 18px 12px;
+    }
+
+    .quiz-prompt-word {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 6vw, 42px);
+      font-weight: 700;
+      margin: 10px 0;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .quiz-prompt-meaning {
+      font-size: clamp(18px, 4vw, 24px);
+      font-weight: 700;
+      margin: 10px 0;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .choice-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      min-height: 54px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .choice-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-sub);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.correct {
+      background: var(--jade-soft);
+      border-color: var(--jade);
+      color: var(--jade);
+    }
+    .choice-btn.correct .choice-key { background: var(--jade); color: #fff; }
+
+    .choice-btn.wrong {
+      background: var(--vermilion-soft);
+      border-color: var(--vermilion);
+      color: var(--vermilion);
+    }
+    .choice-btn.wrong .choice-key { background: var(--vermilion); color: #fff; }
+
+    .input-box {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .input-box:focus {
+      outline: none;
+      border-color: var(--indigo);
+      background: #fff;
+    }
+
+    .feedback-panel {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .feedback-panel.is-correct {
+      background: var(--jade-soft);
+      border-color: #b8dac8;
+    }
+
+    .feedback-panel.is-wrong {
+      background: var(--vermilion-soft);
+      border-color: #e6beb8;
+    }
+
+    .related-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .related-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 5px 0;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    /* Flashcard View */
+    .flashcard-stage {
+      margin: 12px 0 16px;
+    }
+
+    .flashcard {
+      min-height: 300px;
+      background: var(--card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .flashcard:active { transform: scale(0.99); }
+
+    .fc-front-word {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 7vw, 48px);
+      font-weight: 700;
+      text-align: center;
+      margin: auto 0;
+      padding: 24px 0;
+    }
+
+    .fc-back-meaning {
+      font-size: clamp(20px, 4.5vw, 26px);
+      font-weight: 700;
+      color: var(--indigo);
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .fc-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .fc-nav-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+    }
+
+    /* Red Sheet List View */
+    .redsheet-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .rs-row-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .word-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .word-row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .word-row-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .word-head-text {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .word-meaning-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .word-note-mini {
+      font-size: 12px;
+      color: #8a5c0a;
+      background: var(--gold-soft);
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-top: 2px;
+    }
+
+    .mask-active {
+      background-color: var(--vermilion) !important;
+      color: transparent !important;
+      border-radius: 6px;
+      padding: 2px 8px;
+      user-select: none;
+      cursor: pointer;
+      display: inline-block;
+      transition: all 0.15s ease;
+    }
+
+    .mask-active.peek {
+      background-color: var(--vermilion-soft) !important;
+      color: var(--vermilion) !important;
+    }
+
+    /* Stats View */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--indigo);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .row-progress-item {
+      display: grid;
+      grid-template-columns: 56px 1fr 84px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .kbd-hint {
+      font-size: 11px;
+      color: var(--ink-light);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-emblem">古</div>
+        <div>
+          <div class="brand-title">古文単語帳 完全版</div>
+          <div class="brand-sub" id="hdr-subtitle">索引 p.6〜p.35 全語収録</div>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-pill" title="習得済み語数">
+          <span class="dot-jade"></span>
+          <span id="hdr-mastered">0</span>/<span id="hdr-total">0</span>
+        </div>
+        <div class="stat-pill" title="苦手マーク数">
+          <span class="dot-gold"></span>
+          ★<span id="hdr-weak">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <main class="container">
+
+    <!-- ==================== 1. HOME / SETUP VIEW ==================== -->
+    <section id="view-home" class="view-section active">
+
+      <div class="launch-panel">
+        <div class="launch-count-row">
+          <div>
+            <div style="font-size:12px; opacity:0.85; font-weight:600;">現在の出題・学習対象</div>
+            <div class="launch-count" id="matched-count">0<span>語</span></div>
+          </div>
+          <div style="font-size:12px; opacity:0.9;" id="scope-summary-text">すべて</div>
+        </div>
+        <div class="launch-actions">
+          <button class="btn btn-launch-main" id="btn-start-quiz">▶ クイズ開始</button>
+          <button class="btn btn-launch-sub" id="btn-start-flashcard">🗂 単語カード</button>
+          <button class="btn btn-launch-sub" id="btn-start-redsheet">📕 赤シート一覧</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:12px 16px;">
+        <button class="btn btn-primary" id="btn-open-editor" style="width:100%;">✏️ 単語を編集する</button>
+      </div>
+
+      <!-- Target Filter -->
+      <div class="card">
+        <h2 class="section-title">1. 対象語の選択</h2>
+        <div class="chip-grid" id="target-filter-group">
+          <button class="chip selected" data-target="all">全語 <span class="badge" id="badge-all">0</span></button>
+          <button class="chip" data-target="numbered">番号付き見出しのみ <span class="badge" id="badge-numbered">0</span></button>
+          <button class="chip" data-target="weak">苦手・未習得のみ <span class="badge" id="badge-weak">0</span></button>
+          <button class="chip" data-target="wrong">間違いありのみ <span class="badge" id="badge-wrong">0</span></button>
+          <button class="chip chip-note" data-target="note">※注記ありのみ <span class="badge" id="badge-note">0</span></button>
+        </div>
+      </div>
+
+      <!-- Scope Filter -->
+      <div class="card">
+        <h2 class="section-title">
+          <span>2. 範囲絞り込み</span>
+          <button class="btn btn-sm btn-ghost" id="btn-reset-scope">選択リセツト</button>
+        </h2>
+
+        <div class="sub-tabs" id="scope-tabs">
+          <button class="sub-tab active" data-scope="all">すべて</button>
+          <button class="sub-tab" data-scope="gojuon">五十音別</button>
+          <button class="sub-tab" data-scope="number">見出し番号別</button>
+          <button class="sub-tab" data-scope="page">索引ページ別</button>
+        </div>
+
+        <div id="scope-panel-all">
+          <p style="margin:0; font-size:13px; color:var(--ink-muted);" id="scope-all-desc">
+            索引 p.6〜p.35 の全語が対象です。特定の行・見出し番号・ページで絞りたい場合は上のタブを選択してください。
+          </p>
+        </div>
+
+        <div id="scope-panel-gojuon" style="display:none;">
+          <p style="margin:0 0 10px; font-size:12px; color:var(--ink-muted);">複数行の同時選択が可能です。</p>
+          <div class="gojuon-grid" id="gojuon-chips"></div>
+        </div>
+
+        <div id="scope-panel-number" style="display:none;">
+          <div style="margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:12px; color:var(--ink-muted);">複数レンジ同時選択可</span>
+            <label style="font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="chk-include-same-page" checked />
+              同じ掲載頁の関連語も含める
+            </label>
+          </div>
+          <div class="chip-grid" id="number-range-chips"></div>
+        </div>
+
+        <div id="scope-panel-page" style="display:none;">
+          <div style="font-size:12px; font-weight:700; color:var(--ink-muted); margin-bottom:6px;">5ページ単位（複数選択可）</div>
+          <div class="chip-grid" id="page-group-chips"></div>
+          <div style="font-size:12px; font-weight:700; color:var(--ink-muted); margin:12px 0 6px;">1ページ単位（p.6〜p.35・複数選択可）</div>
+          <div class="page-single-grid" id="page-single-chips"></div>
+        </div>
+      </div>
+
+      <!-- Quiz Format & Count -->
+      <div class="card">
+        <h2 class="section-title">3. 出題形式・出題数</h2>
+        <div style="font-size:12px; font-weight:700; color:var(--ink-muted); margin-bottom:6px;">出題形式</div>
+        <div class="chip-grid" id="quiz-mode-group" style="margin-bottom:14px;">
+          <button class="chip selected" data-mode="word2mean_4">古語 → 現代語訳（4択）</button>
+          <button class="chip" data-mode="mean2word_4">現代語訳 → 古語（4択）</button>
+          <button class="chip" data-mode="word2mean_input">古語 → 現代語訳（記述＋自己採点）</button>
+          <button class="chip" data-mode="mean2word_input">現代語訳 → 古語（仮名入力＋自動判定）</button>
+          <button class="chip" data-mode="mixed">混合（4択＋入力ランダム）</button>
+        </div>
+
+        <div style="font-size:12px; font-weight:700; color:var(--ink-muted); margin-bottom:6px;">出題数</div>
+        <div class="chip-grid" id="quiz-count-group">
+          <button class="chip" data-count="10">10問</button>
+          <button class="chip selected" data-count="20">20問</button>
+          <button class="chip" data-count="30">30問</button>
+          <button class="chip" data-count="50">50問</button>
+          <button class="chip" data-count="0">全問（条件一致すべて）</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== WORD EDITOR VIEW ==================== -->
+    <section id="view-editor" class="view-section">
+      <div class="quiz-topbar">
+        <button class="btn btn-sm" id="btn-editor-back">← 出題設定へ</button>
+        <div style="font-size:13px;font-weight:700;">単語の編集</div>
+      </div>
+      <div class="card">
+        <h2 class="section-title">古文単語を検索して修正</h2>
+        <p style="font-size:12px;color:var(--ink-muted);margin-top:0;">古語・品詞・意味・注記を編集できます。保存すると、この端末のブラウザに自動保存されます。</p>
+        <input type="search" id="word-edit-search" class="input-box" placeholder="古語・意味・品詞で検索..." />
+        <div id="word-edit-count" style="font-size:12px;color:var(--ink-muted);margin:10px 0;">検索結果を表示します。</div>
+        <div id="word-edit-results"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. QUIZ VIEW ==================== -->
+    <section id="view-quiz" class="view-section">
+      <div id="quiz-active-area">
+        <div class="quiz-topbar">
+          <button class="btn btn-sm" id="btn-quiz-quit">← 設定へ</button>
+          <div class="progress-track">
+            <div class="progress-fill" id="quiz-progress-fill" style="width:0%"></div>
+          </div>
+          <div style="font-size:13px; font-weight:700; white-space:nowrap;" id="quiz-counter">0 / 0</div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div id="quiz-meta-tags" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+            <button class="star-btn" id="btn-quiz-star" title="苦手マーク切替">★</button>
+          </div>
+
+          <div class="quiz-prompt-box" id="quiz-prompt-box"></div>
+          <div id="quiz-interaction-area"></div>
+          <div id="quiz-feedback-area" style="display:none;"></div>
+        </div>
+        <div class="kbd-hint">キーボード操作: [1]〜[4] 選択肢を選ぶ / [Enter] または [Space] で次へ</div>
+      </div>
+
+      <!-- Result Area -->
+      <div id="quiz-result-area" style="display:none;">
+        <div class="card" style="text-align:center;">
+          <div style="font-size:13px; font-weight:700; color:var(--indigo);">学習リザルト</div>
+          <div style="font-size:42px; font-weight:800; color:var(--indigo); margin:8px 0;" id="res-score-rate">0%</div>
+          <div style="font-size:15px; font-weight:600; margin-bottom:14px;" id="res-score-detail">0 / 0 問正解（所要時間 0秒）</div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+            <button class="btn btn-vermilion" id="btn-retry-wrong" style="display:none;">🔁 間違えた語だけで2周目開始</button>
+            <button class="btn btn-primary" id="btn-retry-same">もう一度同じ条件で挑戦</button>
+            <button class="btn" id="btn-res-home">出題設定に戻る</button>
+          </div>
+        </div>
+
+        <div class="card" id="res-wrong-card">
+          <h3 class="section-title">間違えた語の一覧（復習リスト）</h3>
+          <div id="res-wrong-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FLASHCARD VIEW ==================== -->
+    <section id="view-flashcard" class="view-section">
+      <div class="quiz-topbar">
+        <button class="btn btn-sm" id="btn-fc-home">← 設定へ</button>
+        <div style="font-size:14px; font-weight:700;" id="fc-counter">0 / 0</div>
+        <button class="btn btn-sm" id="btn-fc-shuffle">🔀 シヤツフル</button>
+      </div>
+
+      <div class="flashcard-stage">
+        <div class="flashcard" id="flashcard-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div id="fc-tags" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+            <button class="star-btn" id="btn-fc-star" title="苦手マーク">★</button>
+          </div>
+
+          <div id="fc-body" style="flex:1; display:flex; flex-direction:column; justify-content:center;"></div>
+
+          <div style="text-align:center; font-size:12px; color:var(--ink-light);" id="fc-flip-hint">タツプまたは [Space] で裏面を表示</div>
+        </div>
+      </div>
+
+      <div class="fc-controls">
+        <button class="btn btn-jade" id="btn-fc-know">○ 覚えた（習得済）</button>
+        <button class="btn btn-vermilion" id="btn-fc-unknow">× まだ（要復習）</button>
+      </div>
+
+      <div class="fc-nav-row">
+        <button class="btn" id="btn-fc-prev">← 前へ</button>
+        <button class="btn" id="btn-fc-flip">表裏切替</button>
+        <button class="btn" id="btn-fc-next">次へ →</button>
+      </div>
+      <div class="kbd-hint">キーボード操作: [Space] 表裏反転 / [←][→] 前後移動 / [O] 覚えた / [X] まだ</div>
+    </section>
+
+    <!-- ==================== 4. RED SHEET LIST VIEW ==================== -->
+    <section id="view-redsheet" class="view-section">
+      <div class="card">
+        <div class="redsheet-toolbar">
+          <input type="search" id="rs-search" class="input-box" style="margin:0; flex:1; min-width:200px;" placeholder="古語・現代語訳・見出し番号・掲載頁・注記で検索..." />
+        </div>
+        <div class="redsheet-toolbar">
+          <button class="btn btn-sm btn-vermilion" id="btn-mask-meaning">📕 意味を隠す（赤シート）</button>
+          <button class="btn btn-sm" id="btn-mask-word">古語を隠す</button>
+          <button class="btn btn-sm" id="btn-mask-none">すべて表示</button>
+          <button class="btn btn-sm" id="btn-rs-weak-only">★苦手のみ</button>
+          <button class="btn btn-sm" id="btn-rs-note-only">※注記ありのみ</button>
+          <button class="btn btn-sm btn-primary" id="btn-rs-scope-toggle">ホームの絞り込み適用中</button>
+        </div>
+        <div class="rs-row-scroll" id="rs-row-filter"></div>
+        <div style="font-size:12px; color:var(--ink-muted); margin-top:8px;" id="rs-count-label">表示中: 0語</div>
+      </div>
+
+      <div id="rs-list-container"></div>
+    </section>
+
+    <!-- ==================== 5. STATS & BACKUP VIEW ==================== -->
+    <section id="view-stats" class="view-section">
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-val" id="st-mastered">0 / 0</div>
+          <div class="kpi-label">習得済み語数</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" id="st-accuracy">0%</div>
+          <div class="kpi-label">累計正答率</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" id="st-total-ans">0回</div>
+          <div class="kpi-label">累計解答数</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">五十音別の習得達成率</h2>
+        <div id="st-gojuon-bars"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">苦手語・間違いが多い語ランキング（上位20語）</h2>
+        <div id="st-weak-ranking"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">学習記録のバツクアツプ＆復元（JSON）</h2>
+        <p style="font-size:13px; color:var(--ink-muted); margin-top:0;">
+          学習データは自動保存されます（<code>localStorage</code>）。別端末への移行や履歴消去に備えてJSON形式で書き出し・復元できます。
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <button class="btn btn-primary" id="btn-export-download">⬇ JSONフアイルをダウンロード</button>
+          <button class="btn" id="btn-export-copy">📋 JSONをクリツプボードにコピー</button>
+        </div>
+        <textarea id="backup-json-area" class="input-box" rows="4" style="font-family:monospace; font-size:12px;" placeholder="ここにバツクアツプJSONを貼り付けて「JSONから復元」を押してください"></textarea>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;">
+          <button class="btn btn-jade" id="btn-import-json">⬆ JSONから復元</button>
+          <button class="btn btn-sm btn-ghost" id="btn-reset-all-data" style="color:var(--vermilion);">学習記録を初期化</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-nav="home">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>出題設定</span>
+      </button>
+      <button class="nav-btn" data-nav="quiz">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>クイズ</span>
+      </button>
+      <button class="nav-btn" data-nav="flashcard">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>単語カード</span>
+      </button>
+      <button class="nav-btn" data-nav="redsheet">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>赤シート一覧</span>
+      </button>
+      <button class="nav-btn" data-nav="stats">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>学習記録</span>
+      </button>
+    </div>
+  </nav>
+
+<script>
+// ============================================================================
+// 完全マスターデータ WORDS_DATA（全1,084語・p.6〜p.35・1語も省略なし）
+// 形式: [行, 索引頁, 見出し番号(0はなし), 見出し語, 品詞, 意味, 掲載頁, 注記(任意)]
+// ============================================================================
+const WORDS_DATA = [
+// p.6 (25語)
+["あ",6,85,"あいぎやう","名","かわいらしさ・思いやり","98"],
+["あ",6,0,"あいぎやうおくる","連語","かわいげがない","98"],
+["あ",6,0,"あいぎやうづく","動","かわいらしくなる・魅力的だ","98"],
+["あ",6,117,"あいなし","形","おもしろくない・ただもう","123"],
+["あ",6,0,"あかず","連語","満足しない","38"],
+["あ",6,0,"あかで","連語","満足せずに","38"],
+["あ",6,0,"あかなくに","連語","名残惜しいのに","38"],
+["あ",6,37,"あからさまなり","形動","ちよつと・ほんのしばらく","62"],
+["あ",6,0,"あからめ","名","わき見・浮気","62"],
+["あ",6,0,"あかる","動","散り散りになる","62"],
+["あ",6,14,"あきらむ","動","明らかにする","46"],
+["あ",6,1,"あく","動","十分満足する","38"],
+["あ",6,6,"あくがる","動","離れさまよう・落ち着かない","41"],
+["あ",6,30,"あさまし","形","驚きあきれるほどだ","57"],
+["あ",6,0,"あさましくなる","連語","死ぬ","57・298"],
+["あ",6,0,"あさましげなり","形動","あきれるほどひどい","57"],
+["あ",6,0,"あさむ","動","驚きあきれる","57"],
+["あ",6,0,"あざむ","動","驚きあきれる","57"],
+["あ",6,0,"あざやかなり","形動","際立つている・はつきりしている","230"],
+["あ",6,0,"あざれがまし","形","ふざけた様子だ","314"],
+["あ",6,120,"あし","形","悪い・へただ","125"],
+["あ",6,0,"あしげなり","形動","ぶざまだ・いかにも見苦しい様子だ","315"],
+["あ",6,197,"あそばす","動（敬語）","演奏なさる・お作りになる・お詠みになる","188・334"],
+["あ",6,0,"あそび","名","管弦（音楽）などの遊び","85"],
+["あ",6,65,"あそぶ","動","管弦（音楽）などの遊びをする","84"],
+// p.7 (39語)
+["あ",7,0,"あだあだし","形","不誠実だ・浮ついている","133"],
+["あ",7,0,"あだごころ","名","浮気心","133"],
+["あ",7,0,"あだごと【徒言】","名","実の無い言葉・うそ","133"],
+["あ",7,0,"あだごと【徒事】","名","つまらないこと・色恋","133"],
+["あ",7,0,"あだしごころ","名","浮気心","133"],
+["あ",7,0,"あだな","名","色恋のうわさ・艶聞","133"],
+["あ",7,131,"あだなり","形動","浮気だ・むだだ・はかない","133"],
+["あ",7,0,"あだめく","動","浮気つぽい","133"],
+["あ",7,0,"あたら","連体・副","惜しい・惜しくも","60"],
+["あ",7,34,"あたらし","形","惜しい・すばらしい","60"],
+["あ",7,27,"あぢきなし","形","おもしろくない・つまらない","55"],
+["あ",7,0,"あつぱれ","感","ああ","120"],
+["あ",7,125,"あてなり","形動","身分が高い・上品だ","128"],
+["あ",7,0,"あてはかなり","形動","上品でみやびやかだ・優雅だ","129"],
+["あ",7,0,"あてやかなり","形動","上品でみやびやかだ・優雅だ","129"],
+["あ",7,0,"あな","感","ああ","120"],
+["あ",7,0,"あない","名","内容・内情・取次ぎ","242"],
+["あ",7,0,"あないす","動","事情を尋ねる・取次ぎを頼む","242"],
+["あ",7,0,"あなかしこ","連語","ああもつたいない・決して","117","※「決して」は打消・禁止を伴う用法。"],
+["あ",7,173,"あながちなり","形動","一途だ・むやみだ・必ずしも","167","※「必ずしも」は打消を伴う用法。"],
+["あ",7,0,"あなかま","連語","しつ、静かに","120"],
+["あ",7,168,"あなづらはし","形","軽んじやすい・気がおけない","162"],
+["あ",7,0,"あなづる","動","軽んじる・ばかにする","163"],
+["あ",7,113,"あはれ","感・名","ああ・しみじみとした情趣","120"],
+["あ",7,0,"あはれがる","動","感動する・同情する","120"],
+["あ",7,0,"あはれげなり","形動","かわいそうだ・しみじみと感慨深い様子だ","121"],
+["あ",7,113,"あはれなり","形動","しみじみと情趣深い","120"],
+["あ",7,0,"あはれぶ","動","いつくしむ・同情する・気の毒に思う","120"],
+["あ",7,0,"あはれむ","動","いつくしむ・同情する・気の毒に思う","120"],
+["あ",7,0,"あひしらふ","動","応答する・取り扱う","321"],
+["あ",7,57,"あふ","動","結婚する・我慢する","79"],
+["あ",7,0,"あへしらふ","動","応答する・取り扱う","321"],
+["あ",7,116,"あへなし","形","どうしようもない","122"],
+["あ",7,0,"あへなむ","連語","さしつかえないだろう","79"],
+["あ",7,276,"あまた","副","たくさん","250"],
+["あ",7,0,"あまたかへり","副","何度も","251"],
+["あ",7,0,"あまたたび","副","何度も","251"],
+["あ",7,258,"あや","名","波紋・理由・分別","238","※冊子印字は「波紋」。一般古語では「模様・理由・分別」（誤植の可能性）。"],
+["あ",7,29,"あやし","形","不思議だ・（身分が）卑しい","56"],
+// p.8 (36語)
+["あ",8,0,"あやなし","形","道理に合わない・筋が通らない","238"],
+["あ",8,0,"あやにくたつ","動","憎らしい振る舞いをする","318"],
+["あ",8,251,"あやにくなり","形動","あいにくだ","233"],
+["あ",8,0,"あやめ","名","織り目・区別・道理・分別","238"],
+["あ",8,0,"あやめもしらず","連語","分別を忘れる","238"],
+["あ",8,0,"あやめもわかず","連語","分別を忘れる","238"],
+["あ",8,0,"あゆむ","動","歩く","43"],
+["あ",8,0,"あらたし","形","新しい","60"],
+["あ",8,0,"あらぬ","連体","別の","258"],
+["あ",8,128,"あらはなり","形動","丸見えだ","130"],
+["あ",8,295,"あらまし","名・副","予定・予想","270"],
+["あ",8,0,"あらまし【荒】","形","荒々しい","270"],
+["あ",8,0,"あらましごと","名","将来のこと（計画や希望）","270"],
+["あ",8,0,"あらます","動","予期する・期待する","270"],
+["あ",8,288,"あらまほし","形・連語","好ましい","263"],
+["あ",8,282,"あり","動","存在する・いる","258"],
+["あ",8,0,"ありありて","連語","結局","258"],
+["あ",8,20,"ありがたし","形","めつたにない","50"],
+["あ",8,9,"ありく","動","歩きまわる・動きまわる","43"],
+["あ",8,0,"ありげ","名","ありそうな様子","315"],
+["あ",8,0,"ありげなり","形動","いかにもありそうな様子だ","315"],
+["あ",8,0,"ありける","連体","以前の・先ほどの","258"],
+["あ",8,0,"ありし","連体","以前の・先ほどの","258"],
+["あ",8,0,"ありたし","形","好ましい","263"],
+["あ",8,0,"ありつる","連体","以前の・先ほどの","258"],
+["あ",8,0,"ありとある","連語","あらゆる","258"],
+["あ",8,0,"ありとしある","連語","あらゆる","258"],
+["あ",8,0,"ありもつかず","連語","落ち着かない","258"],
+["あ",8,269,"あるじ（す）","名・動","客をもてなす（こと）・ご馳走する（こと）","246"],
+["あ",8,0,"あるじまうけ","名","客をもてなすこと・もてなしをすること","246"],
+["あ",8,0,"あるじまうけす","動","客をもてなす・もてなしをする","246"],
+["い",8,267,"い","名","眠り","244"],
+["い",8,126,"いうなり","形動","優美だ","129"],
+["い",8,187,"いかが","副","どのように〜か・どう〜か、いや〜／どうして〜か、いや〜","179"],
+["い",8,0,"いかがせむ","連語","どうしようか・どうしようか、いやどうしようもない","179"],
+["い",8,0,"いかがはせむ","連語","どうしようか・どうしようか、いやどうしようもない","179"],
+// p.9 (38語)
+["い",9,0,"いかさまなり","形動","どのようだ・どんなだ・どういう具合だ","266"],
+["い",9,186,"いかで","副","どのように〜か・どうして〜か、いや〜／何とかして","178"],
+["い",9,0,"いかでか","連語","どうして〜か・どうして〜か、いや〜","178"],
+["い",9,291,"いかなり","形動","どうだ","266"],
+["い",9,0,"いかにか","連語","どうして〜か・どうして〜か、いや〜","266"],
+["い",9,0,"いかにかは","連語","どうして〜か・どうして〜か、いや〜","266"],
+["い",9,0,"いかにして","連語","どのようにして〜か","267"],
+["い",9,0,"いかにせむ","連語","どうしようか・どうしようか、いやどうしようもない","266"],
+["い",9,0,"いかにぞや","連語","どういうことか・どうであろうか","267"],
+["い",9,0,"いかにも","連語","どうにでも・ぜひ","267"],
+["い",9,0,"いかにもなる","連語","死ぬ","267"],
+["い",9,0,"いかばかり","副","どれほど・たいそう","266"],
+["い",9,0,"いかやうなり","形動","どのようだ・どんなだ・どういう具合だ","266"],
+["い",9,0,"いぎたなし","形","寝坊だ","244"],
+["い",9,0,"いけめく","動","池のようになる","316"],
+["い",9,145,"いさ","感・副","さあ","144","※一般古語では勧誘の「いざ」と区別し、「さあ（どうだか分からない）」（多く「いさ知らず」等）。"],
+["い",9,146,"いざ","感","さあ","144"],
+["い",9,0,"いざさせたまへ","連語","さあいらつしやい","145"],
+["い",9,0,"いさしらず","連語","さあどうだかわからない","144"],
+["い",9,0,"いざたまへ","連語","さあいらつしやい","145"],
+["い",9,0,"いさとし","形","目ざとい・目が覚めやすい・目覚めがちだ","244"],
+["い",9,0,"いさとよ","感","さあねえ","144"],
+["い",9,0,"いさや","感・副","さあ・さあどうだろうか","144"],
+["い",9,0,"いさよふ","動","ためらう","205"],
+["い",9,0,"いそぎ","名","準備","109"],
+["い",9,97,"いそぐ","動","準備する","109"],
+["い",9,159,"いたし","形","はなはだしい","156"],
+["い",9,0,"いたづらごと","名","むだな言葉・むだなこと","63"],
+["い",9,39,"いたづらなり","形動","むだだ","63"],
+["い",9,0,"いたづらになる","連語","死ぬ","63・298"],
+["い",9,0,"いたづらびと","名","無用な人・落ちぶれた人","63"],
+["い",9,0,"いつく","動","心身を清めて神に仕える・大切に育てる","84"],
+["い",9,305,"いつしか","副・連語","早く","281"],
+["い",9,0,"いつしかなり","形動","早すぎる","281"],
+["い",9,147,"いで","感・接続","さあ","145"],
+["い",9,0,"いでかてに","連語","立ち去りかねて","319"],
+["い",9,0,"いでがてに","連語","立ち去りかねて","319"],
+["い",9,0,"いでそよ","連語","さあそのことよ","145"],
+// p.10 (38語)
+["い",10,0,"いでや","感","いやもう・さあねえ","145"],
+["い",10,0,"いと","副","たいそう・たいして","249","※「たいして」は打消を伴う用法。"],
+["い",10,0,"いときなし","形","幼い","216"],
+["い",10,0,"いとけなし","形","幼い","216"],
+["い",10,274,"いとど","副","ますます","249"],
+["い",10,0,"いとどし","形","いよいよはなはだしい・いつそう","249"],
+["い",10,0,"いとはし","形","わずらわしい","115"],
+["い",10,0,"いとふ","動","うとましく思う","115"],
+["い",10,105,"いとほし","形","かわいそうだ","115"],
+["い",10,0,"いぬ","動","寝る","187","※ここでは「寝ぬ」。頻出の「往ぬ（去る・行く）」は別語。"],
+["い",10,0,"いのぬ","連語","眠る・寝る","244","※冊子印字どおり（p.11「いをぬ」系とは別掲）。"],
+["い",10,0,"いのねらえず","連語","眠ることができない","244","※冊子印字どおり（上代可能の「ゆ」系。「寝の寝らえず」）。"],
+["い",10,0,"いのみぬ","連語","寝てばかりいる","244","※冊子印字どおり（p.11「いをのみぬ」系とは別掲）。"],
+["い",10,228,"いはけなし","形","幼い","216"],
+["い",10,0,"いはむかたなし","連語","何とも言いようがない","255"],
+["い",10,0,"いはむすべ","連語","言う方法","240"],
+["い",10,0,"いひしろふ","動","言いあう","321"],
+["い",10,0,"いひなす","動","ことさら言いたてる","325"],
+["い",10,0,"いぶかし","形","気がかりだ・知りたい・見たい","221"],
+["い",10,0,"いふかたなし","連語","言いようがない","255"],
+["い",10,0,"いふかひなくなる","連語","死ぬ","255"],
+["い",10,281,"いふかひなし","連語→形","どうしようもない・つまらない","255"],
+["い",10,0,"いぶせげなり","形動","いかにもうつとうしい","315"],
+["い",10,235,"いぶせし","形","うつとうしい・気がかりだ","220"],
+["い",10,0,"いふはおろかなり","連語","言つてもとうてい言い尽くせない","63"],
+["い",10,0,"いふもおろかなり","連語","言つてもとうてい言い尽くせない","63"],
+["い",10,0,"いへばおろかなり","連語","言つてもとうてい言い尽くせない","63"],
+["い",10,0,"いへばさらなり","連語","言うまでもない・とても言葉で言い尽くせない","265"],
+["い",10,0,"いまいまし","形","忌み慎むべきだ","86"],
+["い",10,0,"います","動（敬語）","いらつしやる・おいでになる・〜（て）いらつしやる・お〜になる","183"],
+["い",10,0,"いますかり","動（敬語）","いらつしやる・〜（て）いらつしやる","182"],
+["い",10,0,"いますがり","動（敬語）","いらつしやる・〜（て）いらつしやる","182"],
+["い",10,0,"いまそかり","動（敬語）","いらつしやる・〜（て）いらつしやる","182"],
+["い",10,0,"いまそがり","動（敬語）","いらつしやる・〜（て）いらつしやる","182"],
+["い",10,0,"いまだし","形","まだその時期でない","256"],
+["い",10,75,"いまめかし","形","当世風だ・現代風だ・今さらめいている","91"],
+["い",10,0,"いまめく","動","当世風だ","91"],
+["い",10,0,"いまやう","名","現代風","91"],
+// p.11 (37語)
+["い",11,158,"いみじ","形","はなはだしい・ひどい・すばらしい","156"],
+["い",11,0,"いみじげなり","形動","はなはだしい様子だ・いかにもひどい様子だ","315"],
+["い",11,67,"いむ","動","忌み嫌う・不吉だ・受戒する","86"],
+["い",11,0,"いもがり","名","妻（彼女・恋人）のもとへ","313"],
+["い",11,0,"いもせ","名","夫婦・恋人","239"],
+["い",11,0,"いもぬ","連語","眠る・寝る","244"],
+["い",11,0,"いやし","形","身分が低い","57"],
+["い",11,218,"いらふ","動","返事をする","209"],
+["い",11,0,"いらへ","名","返事・返答","209"],
+["い",11,89,"いろ","名","顔色・風流","100"],
+["い",11,0,"いろにいづ","連語","顔色に出る","100"],
+["い",11,0,"いろめかし","形","色好みらしい","317"],
+["い",11,0,"いろめく","動","色好みになる・好色めく","316"],
+["い",11,228,"いわけなし","形","幼い","216"],
+["い",11,0,"いをぬ","連語","眠る・寝る","244"],
+["い",11,0,"いをのみぬ","連語","寝てばかりいる","244"],
+["う",11,170,"うし","形","つらい・つれない","164"],
+["う",11,88,"うしろみ","名","後見（人）","100"],
+["う",11,0,"うしろみだつ","動","後見の立場（で振る舞う）","318"],
+["う",11,0,"うしろみる","動","後見する・世話をする","100"],
+["う",11,35,"うしろめたし","形","気がかりだ","60"],
+["う",11,0,"うしろやすし","形","安心だ・気やすい","60"],
+["う",11,184,"うたた","副","ひどく・嫌なことに","176","※一般古語では「ますます・いよいよ・むやみに」。「ひどく・嫌なことに」は本来「うたて」。"],
+["う",11,184,"うたて","副","ひどく・嫌なことに","176"],
+["う",11,0,"うたてあり","連語","嫌だ・気味が悪い","176"],
+["う",11,0,"うたてげなり","形動","異様な感じだ","176"],
+["う",11,0,"うたてし","形","嫌だ・情けない・気の毒だ","176"],
+["う",11,0,"うち","名","内部・内裏・宮中・天皇","65"],
+["う",11,328,"うち〜","接頭","（強意・整調）・ちよつと・ちらつと・一面に・広く・すつかり","300"],
+["う",11,0,"うちいだす","動","ちよつと出す・声に出して吟唱する","301"],
+["う",11,0,"うちいづ","動","口に出す","300"],
+["う",11,0,"うちおく","動","何気なく置く・ほうつておく","301"],
+["う",11,0,"うちおどろく","動","はつと気づく・はつと目が覚める","301"],
+["う",11,0,"うちおほふ","動","すつかり包み隠す","301"],
+["う",11,0,"うちたゆ","動","すつかり絶える","301"],
+["う",11,176,"うちつけなり","形動","とたんに・突然だ","170"],
+["う",11,0,"うちとく","動","溶ける・くつろぐ","300"],
+// p.12 (37語)
+["う",12,0,"うちふく","動","さつと吹く","301"],
+["う",12,0,"うちみる","動","ちらつと見る","300"],
+["う",12,17,"うつくし","形","かわいらしい・立派だ","48"],
+["う",12,0,"うつくしげなり","形動","いかにもかわいらしい様子だ","49"],
+["う",12,0,"うつくしむ","動","かわいがる","49"],
+["う",12,0,"うつし","形","現実の・真実だ","245"],
+["う",12,0,"うつしごころ","名","正気・平常心","245"],
+["う",12,0,"うつせみ","名","この世の人・蝉の抜け殻","245"],
+["う",12,268,"うつつ","名","現実","245"],
+["う",12,61,"うつろふ","動","色あせる","82","※一般古語では「移り変わる・心が冷める」も頻出。"],
+["う",12,41,"うへ","名","天皇・天皇の部屋・奥方","64"],
+["う",12,272,"うべ","副","なるほど","248"],
+["う",12,0,"うべうべし","形","もつともらしい・頼もしい","248"],
+["う",12,0,"うべなり","形動","もつともだ","248"],
+["う",12,329,"うら〜","接頭","（心理状態を表す）","302"],
+["う",12,0,"うらがなし","形","何となく悲しい","302"],
+["う",12,0,"うらこひし","形","心から恋しく思う","302"],
+["う",12,0,"うらさびし","形","心寂しい","302"],
+["う",12,0,"うらさぶ","動","心がすさむ・心寂しく感じる","302"],
+["う",12,0,"うらなし","形","隠しだてしない・無心だ","302"],
+["う",12,0,"うるさし","形","わずらわしい・嫌味だ","61"],
+["う",12,0,"うるせし","形","利口だ","155"],
+["う",12,0,"うるはし","形","美しい・立派だ","48"],
+["う",12,0,"うれふ","動","嘆き訴える・心配する","164"],
+["え",12,306,"え","副","〜でき（ない）","282"],
+["え",12,0,"えいはず","連語","何とも言えない・言いようもなくひどい","293"],
+["え",12,0,"えさらず","連語","避けられない・どうしようもない","282"],
+["え",12,321,"えならず","連語","並たいていでない","293"],
+["え",12,0,"えもいはず","連語","何とも言えない・言いようもなくひどい","293"],
+["え",12,127,"えんなり","形動","優美だ・あでやかで美しい","130"],
+["お",12,178,"おいらかなり","形動","おつとりしている","171"],
+["お",12,221,"おきつ","動","取り計らう・指図する","211"],
+["お",12,0,"おきて","名","計画・法則","211"],
+["お",12,66,"おくる","動","先立たれる","85","※一般古語では「遅れる・劣る」も頻出。"],
+["お",12,102,"おこす","動","送つてくる・よこす","113"],
+["お",12,0,"おこたり","名","怠慢・謝罪（状）","46"],
+["お",12,0,"おこたりぶみ","名","詫び状","46"],
+// p.13 (38語)
+["お",13,13,"おこたる","動","（病気が）なおる・中断する","46"],
+["お",13,63,"おこなひ","名","仏道修行・勤行","83"],
+["お",13,0,"おこなふ","動","勤行する・治める","83"],
+["お",13,46,"おと","名","便り・うわさ","68"],
+["お",13,0,"おとな","名","頭・主婦・長老","54"],
+["お",13,0,"おとなおとなし","形","おとなび落ち着いている","54"],
+["お",13,25,"おとなし","形","おとなびている・主だつている","54"],
+["お",13,0,"おとなふ","動","音をたてる・訪問する","42"],
+["お",13,0,"おとなぶ","動","大人になる・主だつ","111"],
+["お",13,0,"おとにきく","連語","うわさに聞く","68"],
+["お",13,240,"おどろおどろし","形","大げさだ・気味が悪い","224"],
+["お",13,0,"おどろかす","動","気付かせる・起こす","39"],
+["お",13,2,"おどろく","動","目を覚ます・はつと気付く","38"],
+["お",13,185,"おのづから","副","自然と・たまたま","177"],
+["お",13,0,"おのれと","副","自然と・自分から","177"],
+["お",13,0,"おはさうず","動（敬語）","いらつしやる・お出かけになる・〜（て）いらつしやる","182"],
+["お",13,0,"おはします","動（敬語）","いらつしやる・お〜になる","182","「おはす」よりも敬意が強い。"],
+["お",13,190,"おはす","動（敬語）","いらつしやる・お〜になる","182・331"],
+["お",13,0,"おひなす","動","背負う","325","※冊子印字どおり（一般古語の「負ひなす」は「罪や責任を負う／〜のせいにする」等が中心）。"],
+["お",13,0,"おぼえ","名","評判・寵愛","150"],
+["お",13,294,"おほかた","名・副・接続","だいたい・全然","269","※「全然」は打消を伴う用法。"],
+["お",13,72,"おほけなし","形","身分不相応だ","89"],
+["お",13,0,"おぼし","形","〜（と）思われる","186"],
+["お",13,0,"おぼしめす","動（敬語）","お思いになる","186","「おぼす」より敬意が強い。"],
+["お",13,191,"おほす","動（敬語）","おつしやる・命じる","183・331"],
+["お",13,194,"おぼす","動（敬語）","お思いになる","186・333"],
+["お",13,0,"おほせ","名","ご命令・お言葉","183"],
+["お",13,0,"おほせごと","名","ご命令・お言葉","183"],
+["お",13,73,"おぼつかなし","形","はつきりしない・気がかりだ","90"],
+["お",13,0,"おほどかなり","形動","おつとりとしている","171"],
+["お",13,196,"おほとのごもる","動（敬語）","おやすみになる","187・334"],
+["お",13,0,"おぼほゆ","動","思われる","150"],
+["お",13,0,"おぼめかし","形","はつきりしない・不安だ","90"],
+["お",13,82,"おほやけ","名","朝廷・天皇","96"],
+["お",13,151,"おぼゆ","動","（自然と）思われる","150"],
+["お",13,0,"おぼろけならず","連語","並たいていでない・格別だ","127"],
+["お",13,0,"おぼろげならず","連語","並たいていでない・格別だ","127"],
+["お",13,123,"おぼろけなり","形動","並一通りだ","127","※打消を伴つて「並々でない」の用法が定番。"],
+// p.14 (38語)
+["お",14,123,"おぼろげなり","形動","並一通りだ","127","※打消を伴つて「並々でない」の用法が定番。"],
+["お",14,115,"おもしろし","形","趣がある・風流だ","122"],
+["お",14,141,"おもて","名","面目","141"],
+["お",14,0,"おもておこす","連語","面目を立てる","141"],
+["お",14,0,"おもてふす","連語","面目をつぶす","141"],
+["お",14,0,"おもてをふす","連語","面目をつぶす","141"],
+["お",14,0,"おもなし","形","面目ない・厚かましい","141"],
+["お",14,0,"おもはずなり","形動","思いがけない","229"],
+["お",14,0,"おもはゆ","動","思われる","150"],
+["お",14,0,"おもふどち","連語","気の合つた者同士","323"],
+["お",14,0,"おもほす","動（敬語）","お思いになる","186"],
+["お",14,0,"おもほゆ","動","思われる","150"],
+["お",14,0,"おやめく","動","親らしい振る舞いをする","316"],
+["お",14,100,"およすく","動","成長する・地味にする","111","※「地味にする」は冊子表記（一般古語では「大人びる・老成する・成長する」）。"],
+["お",14,100,"およすぐ","動","成長する・地味にする","111","※「地味にする」は冊子表記（一般古語では「大人びる・老成する・成長する」）。"],
+["お",14,100,"およずく","動","成長する・地味にする","111","※「地味にする」は冊子表記（一般古語では「大人びる・老成する・成長する」）。"],
+["お",14,0,"およそ","副","だいたい・全く","269","※「全く」は打消を伴う用法。"],
+["お",14,38,"おろかなり","形動","いい加減だ・疎かだ","62"],
+["お",14,0,"おろそかなり","形動","いい加減だ・粗略だ","63"],
+["か",14,0,"かいくもる","動","（空が）急に暗くなる・涙で目がうるむ","303"],
+["か",14,0,"かいまみる","動","のぞき見る","78"],
+["か",14,0,"かいまむ","動","のぞき見る","78"],
+["か",14,298,"かう","副","このように","274"],
+["か",14,0,"かかり","動","こうだ・このようだ","274"],
+["か",14,330,"かき〜","接頭","ちよつと・軽く・（強意・整調）","303"],
+["か",14,0,"かきおふ","動","背負う","303"],
+["か",14,0,"かきくどく","動","（くどくどと）繰り返し言う","303"],
+["か",14,0,"かきくもる","動","（空が）急に暗くなる・涙で目がうるむ","303"],
+["か",14,0,"かきくらす","動","悲しみにくれる・悲しみで（心を）真つ暗にする","303"],
+["か",14,0,"かきくる","動","悲しみにくれる・（涙で）目の前が暗くなる","303"],
+["か",14,0,"かきつく","動","とりつく","303"],
+["か",14,0,"かぎりなし","形","果てしない・この上ない","119"],
+["か",14,298,"かく【斯】","副","このように","274"],
+["か",14,0,"かく【掛・懸】","動","懸ける・兼ねる・かこつける","286"],
+["か",14,0,"かくあり","連語","こうだ・このようだ","274"],
+["か",14,47,"かげ","名","（太陽などの）光・姿・恩恵","68"],
+["か",14,311,"かけて","副","心にかけて","286"],
+["か",14,0,"かけても","副","決して・少しも","286","※打消を伴う用法。"],
+// p.15 (39語)
+["か",15,0,"かこちがほなり","形動","嘆いている様子だ・恨みがましい様子だ","212"],
+["か",15,222,"かこつ","動","かこつける","212"],
+["か",15,0,"かこと","名","恨み言・口実","91"],
+["か",15,0,"かごと","名","恨み言・口実","91"],
+["か",15,74,"かごとがまし","形","恨みがましい様子だ","90"],
+["か",15,0,"かごとばかり","連語","ほんの申し訳程度","91"],
+["か",15,107,"かしこし","形","恐れ多い","116"],
+["か",15,0,"かしこまる","動","恐縮する・謝罪する","117"],
+["か",15,64,"かしづく","動","大切に育てる・大切に世話をする","84"],
+["か",15,320,"かずならず","連語","取るに足りない","292"],
+["か",15,0,"かずまふ","動","人並みに扱う","293"],
+["か",15,181,"かた","名","方法・方向・しるし・潮干潟","173"],
+["か",15,0,"かたくなし","形","偏屈だ・頑固だ","172"],
+["か",15,179,"かたくななり","形動","頑固だ・情趣を解さない・無骨だ","172"],
+["か",15,289,"かたし","形・接尾","むずかしい・まれだ・〜（し）にくい","264"],
+["か",15,108,"かたじけなし","形","恐れ多い","117"],
+["か",15,0,"かたたがへ","名","外出の際に悪い方角を避けること","173"],
+["か",15,142,"かたち","名","容貌","142"],
+["か",15,0,"かたちをかふ","連語","出家する","142"],
+["か",15,0,"かたはら","名","そば","218"],
+["か",15,231,"かたはらいたし","形","見（聞き）苦しい","218"],
+["か",15,257,"かたへ","名","仲間・片方","237"],
+["か",15,0,"かたほなり","形動","不完全だ・未熟だ","237"],
+["か",15,0,"かたみ","名","思い出の種","251"],
+["か",15,277,"かたみに","副","互いに","251"],
+["か",15,0,"かたりなす","動","ことさらそれらしく話をする","325"],
+["か",15,304,"かつ","副・接続","一方では","280"],
+["か",15,0,"かつがつ","副","どうやら・ぼつぼつ","281"],
+["か",15,285,"かづく","動","褒美として頂戴する・褒美として与える","261"],
+["か",15,0,"かつは","副","一方では","280"],
+["か",15,345,"〜かてに","接尾","〜できないで・〜（し）にくくて・〜（し）かねて","319"],
+["か",15,345,"〜がてに","接尾","〜できないで・〜（し）にくくて・〜（し）かねて","319"],
+["か",15,0,"かど","名","才能・才気","161"],
+["か",15,166,"かどかどし","形","才気がある・とげとげしい","161"],
+["か",15,15,"かなし","形","かわいい・心ひかれる・気の毒だ","47"],
+["か",15,0,"かなしうす","連語","かわいがる","47"],
+["か",15,0,"かなしがる","動","かわいがる","47"],
+["か",15,0,"かなしくす","連語","かわいがる","47"],
+["か",15,0,"かなしぶ","動","愛する・悲しむ","47"],
+// p.16 (37語)
+["か",16,0,"かなしむ","動","愛する・悲しむ","47"],
+["か",16,346,"〜かぬ","接尾","〜できない・〜に堪えられない・〜（し）かねる","320"],
+["か",16,0,"かひ","名","効果・価値","254"],
+["か",16,0,"かひがひし","形","効果がある・てきぱきしている","254"],
+["か",16,0,"かひがひしげなり","形動","効果がありそうだ・頼もしそうだ","254"],
+["か",16,280,"かひなし","連語→形","むだだ","254"],
+["か",16,340,"〜がまし","接尾","〜の様子だ・〜らしい","314"],
+["か",16,0,"かまふ","動","建造する・準備する","285"],
+["か",16,310,"かまへて","副","何とかして","285"],
+["か",16,0,"からうじて","連語","やつとのことで","58"],
+["か",16,0,"からくして","連語","やつとのことで","58"],
+["か",16,0,"からし","形","ひどい・危うい","58"],
+["か",16,0,"からめく","動","中国風だ","316"],
+["か",16,339,"がり","名","〜のところへ・〜のもとへ","313"],
+["か",16,339,"〜がり","接尾","〜のところへ・〜のもとへ","313"],
+["か",16,0,"かりそめなり","形動","一時的だ","62"],
+["か",16,155,"かる","動","離れる・枯れる・かすれる","153"],
+["き",16,0,"きこえ","名","評判","190"],
+["き",16,0,"きこえさす","動（敬語）","申し上げる・〜申し上げる","190"],
+["き",16,192,"きこしめす","動（敬語）","お聞きになる・めしあがる","184・332"],
+["き",16,0,"きこす","動（敬語）","お聞きになる・めしあがる","184"],
+["き",16,199,"きこゆ","動（敬語）","申し上げる・（お）〜申し上げる・うわさされる","190・335","※非敬語「聞こえる・理解できる」も頻出。"],
+["き",16,0,"きこゆる","連体","有名な・評判の","190"],
+["き",16,0,"きなす","動","そのように着る・〜の状態に着る","325"],
+["き",16,255,"きは","名","身分・家柄・そば","236"],
+["き",16,0,"きはぎはし","形","際立つている","236"],
+["き",16,0,"きはやかなり","形動","際立つている","236"],
+["き",16,0,"きよげなり","形動","美しい・整つている","93"],
+["き",16,0,"きよし","形","きれいだ・澄みきつている・心地よい","93"],
+["き",16,0,"きよら","名","華美","93"],
+["き",16,78,"きよらなり","形動","上品で美しい","93"],
+["く",16,0,"くす","動","気がめいる","109"],
+["く",16,96,"ぐす","動","備わる・備える","108"],
+["く",16,0,"くすしのがり","連語","医者のもとへ","313"],
+["く",16,0,"くちづから","副","自身の口から・自分の言葉で","324"],
+["く",16,77,"くちをし","形","残念だ・情けない","92"],
+["く",16,83,"くもゐ","名","宮中","96","※「空・遠く離れた所」も頻出。"],
+// p.17 (34語)
+["く",17,0,"くやし","形","残念だ・後悔される","92"],
+["く",17,0,"くらしかぬ","動","日を過ごしづらく思う・暮らしかねる","320"],
+["く",17,0,"くるし","形","心配だ・都合が悪い","59"],
+["け",17,0,"け","名","せい・ため","137"],
+["け",17,341,"〜げ","接尾","いかにも〜の様子","315"],
+["け",17,0,"けいす","動（敬語）","（皇后・中宮・皇太子・皇太后・太皇太后・院）に申し上げる","191"],
+["け",17,0,"けうとし","形","気味が悪い","159"],
+["け",17,250,"けうなり","形動","珍しい・とんでもない","232"],
+["け",17,0,"けうにして","連語","やつとのことで","232"],
+["け",17,0,"けさうだつ","動","恋心が表に現れる","318"],
+["け",17,247,"けざやかなり","形動","はつきりと（している）","230"],
+["け",17,243,"けし","形","異様だ・悪い","227"],
+["け",17,0,"けしうはあらず","連語","悪くはない","227"],
+["け",17,0,"けしからず","連語","異様だ・不都合だ","227"],
+["け",17,0,"けしかる","連体","異様な・おもしろい","66"],
+["け",17,44,"けしき","名","様子・有様・趣・機嫌・兆候","67"],
+["け",17,0,"けしきおぼゆ","連語","趣深く感じられる・不気味な感じがする","67"],
+["け",17,0,"けしきだつ","動","それらしい様子が見える","67"],
+["け",17,0,"けしきばむ","動","気持ちを態度や言葉に表す・素振りをする・気どる・もつたいぶる","67"],
+["け",17,341,"〜げなり","接尾","いかにも〜の様子だ・〜らしい","315"],
+["け",17,144,"けに","副","いつそうはなはだしく","143"],
+["け",17,143,"げに","副","本当に・なるほど","142"],
+["け",17,0,"げにげにし","形","なるほどその通りだ・もつともらしい","143"],
+["け",17,0,"けはひ","名","様子・風情","67"],
+["け",17,0,"けやけし","形","際立つてすぐれている・変わつている・際立つて悪い","230"],
+["こ",17,226,"こうず","動","疲れる・困る","214"],
+["こ",17,0,"ここら","副","たくさん・多く・たいそう","72"],
+["こ",17,91,"こころ","名","気持ち・感情・思慮・意味・中心","102"],
+["こ",17,0,"こころあて","名","当て推量","102"],
+["こ",17,0,"こころあてなり","形動","当て推量だ","102"],
+["こ",17,208,"こころう","動","理解できる・通じる","202"],
+["こ",17,0,"こころうし","形","つらい","164"],
+["こ",17,0,"こころおとり","名","見劣り・期待外れ","103"],
+["こ",17,0,"こころおとりす","動","見劣りする・期待外れに思う","103"],
+// p.18 (39語)
+["こ",18,32,"こころぐるし","形","つらい・気の毒だ","58"],
+["こ",18,0,"こころざし","名","本意・お礼","102"],
+["こ",18,0,"こころしらひ","名","心遣い・たしなみ","102"],
+["こ",18,0,"こころしらふ","動","心遣いする","321"],
+["こ",18,0,"こころすごし","形","気味が悪い・寂しい","159"],
+["こ",18,0,"こころづから","副","自分の心から","324"],
+["こ",18,109,"こころづきなし","形","気にくわない","118"],
+["こ",18,0,"こころつく","動","気付く・気付かせる","118","※冊子印字どおり（自動詞「気付く」が基本義。「気付かせる」は冊子表記）。"],
+["こ",18,0,"こころづく","動","気付く・気付かせる","118","※冊子印字どおり（自動詞「気付く」が基本義。「気付かせる」は冊子表記）。"],
+["こ",18,0,"こころづくし","名","物思いをすること","102"],
+["こ",18,0,"こころと","副","自分から","102"],
+["こ",18,0,"こころときめき","名","胸がどきどきすること","81"],
+["こ",18,0,"こころなし","形","思いやりがない・情趣を解さない","101"],
+["こ",18,16,"こころにくし","形","奥ゆかしい","48"],
+["こ",18,0,"こころばせ","名","性格・気立て・教養","102"],
+["こ",18,0,"こころばへ","名","気立て・心遣い・風情","103"],
+["こ",18,0,"こころまうけ","名","心づもり","110"],
+["こ",18,0,"こころもとながる","動","待ち遠しく思う","165"],
+["こ",18,171,"こころもとなし","形","気がかりだ・待ち遠しい","165"],
+["こ",18,0,"こころやすし","形","安心だ","165"],
+["こ",18,209,"こころゆく","動","心が晴れ晴れする","202"],
+["こ",18,242,"こちたし","形","仰々しい・多すぎる","226"],
+["こ",18,0,"こちなし","形","無骨だ・ぶしつけだ","226"],
+["こ",18,137,"こと","名","言葉・事柄","138"],
+["こ",18,331,"こと〜","接頭","別の・ほかの・違つた","304"],
+["こ",18,0,"こといみ","名","不吉な言動を慎むこと","138"],
+["こ",18,0,"ことうけ","名","口先の承諾","138"],
+["こ",18,0,"ことかた","名","別のほう","304"],
+["こ",18,0,"ことごころ","名","浮気心","139・304"],
+["こ",18,241,"ことことし","形","大げさだ","225"],
+["こ",18,241,"ことごとし","形","大げさだ","225"],
+["こ",18,0,"ことざま","名","違つた様子・別の方面","139"],
+["こ",18,0,"ことざまなり","形動","違つた様子だ","139"],
+["こ",18,0,"ことどころ","名","別の場所","304"],
+["こ",18,0,"こととふ","動","ものを言う・質問する・便りをする","138"],
+["こ",18,0,"ことなしぶ","動","何事もないように振る舞う","138"],
+["こ",18,138,"ことなり","形動","他と違つている","139"],
+["こ",18,0,"ことひと","名","別の人","304"],
+["こ",18,0,"ことやうなり","形動","異様だ・変だ","139"],
+// p.19 (38語)
+["こ",19,132,"ことわり","名","道理","134"],
+["こ",19,132,"ことわりなり","形動","もつともだ","134"],
+["こ",19,0,"このかみ","名","兄・年長者","235"],
+["こ",19,0,"こひかぬ","動","恋しさに堪えられない","320"],
+["こ",19,0,"こひそむ","動","恋しく思い始める","322"],
+["こ",19,0,"こまかなり","形動","きめ細かい・ねんごろだ","166"],
+["こ",19,172,"こまやかなり","形動","濃い・親密だ","166"],
+["こ",19,0,"こよなし","形","格別にすぐれている・この上ない","119"],
+["こ",19,198,"ごらんず","動（敬語）","ご覧になる","189・335"],
+["こ",19,0,"ごらんぜらる","連語","ご覧になつていただく・お目にかける","189"],
+["さ",19,297,"さ","副","そう","272"],
+["さ",19,26,"さうざうし","形","物足りない","54"],
+["さ",19,167,"さうなし","形","たぐいない・たやすい","162"],
+["さ",19,207,"さうらふ","動（敬語）","お仕えする・ございます・（〜て）おります","198・340"],
+["さ",19,86,"ざえ","名","（漢詩文などの）学問・学才","98"],
+["さ",19,0,"さが","名","性質・性分","252"],
+["さ",19,157,"さかし","形","賢い・気丈だ・こざかしい","155"],
+["さ",19,0,"さがし","形","険しい・危険だ","155"],
+["さ",19,0,"さかしがる","動","利口ぶる","155"],
+["さ",19,0,"さかしだつ","動","利口ぶる","155"],
+["さ",19,0,"さかしめ","名","賢い女性","155"],
+["さ",19,0,"さかしらなり","形動","利口ぶる・おせつかいだ","155"],
+["さ",19,278,"さがなし","連語→形","意地が悪い・（口）やかましい","252"],
+["さ",19,0,"さきそむ","動","咲き始める","322"],
+["さ",19,0,"さしいらへ","名","返事・返答","209"],
+["さ",19,49,"さすがなり","形動","そうもいかない","70"],
+["さ",19,49,"さすがに","副","そうは言うもののやはり","70"],
+["さ",19,0,"させる","連体","それほどの・たいした","272"],
+["さ",19,0,"さだめかぬ","動","決めかねる","320"],
+["さ",19,303,"さだめて","副","きつと","280"],
+["さ",19,299,"さて","副・接続","そのまま・それ以外","274","※冊子印字どおり（一般古語では「そのまま・そうして・ところで」）。"],
+["さ",19,0,"さてありぬべし","連語","そのままでよいだろう","275"],
+["さ",19,0,"さてしもあらず","連語","そのままにしておけない","275"],
+["さ",19,0,"さてしもあるべきことならず","連語","そのままにしておくこともできない","275"],
+["さ",19,0,"さてしもやは","連語","そのままで〜か、いや〜（反語）","275"],
+["さ",19,0,"さては","連語","それでは・あるいは・それから","275"],
+["さ",19,0,"さても","連語","それでもやはり・それにしても","275"],
+["さ",19,0,"さてもやは","連語","そのままで〜か、いや〜（反語）","275"],
+// p.20 (37語)
+["さ",20,0,"さながら","副","そのまま・すべて","272"],
+["さ",20,0,"さならず","連語","それほどでない","273"],
+["さ",20,0,"さのみ","連語","そうばかり","273"],
+["さ",20,0,"さのみこそは","連語","そんなものだ","273"],
+["さ",20,0,"さのみやは","連語","そうばかり〜か、いや〜（反語）・それほどまで〜か、いや〜（反語）","273"],
+["さ",20,0,"さは","連語・接続","そうは・そのようには・それでは","272"],
+["さ",20,0,"さはいへど","連語","そうは言つても","272"],
+["さ",20,0,"さばかり","副","その程度・それほど","272"],
+["さ",20,0,"さはらず","連語","さしつかえない・ものともしない","213"],
+["さ",20,0,"さはり","名","妨げ・問題","213"],
+["さ",20,224,"さはる","動","さしつかえる","213"],
+["さ",20,0,"さはれ","感・接続","ままよ・しかし","273"],
+["さ",20,0,"さばれ","感・接続","ままよ・しかし","273"],
+["さ",20,207,"さぶらふ","動（敬語）","お仕えする・ございます・〜（て）ございます","198・340"],
+["さ",20,300,"さも","副・連語","いかにも・そのように・それほど","276"],
+["さ",20,0,"さもあらず","連語","そうではない","276"],
+["さ",20,0,"さもあらばあれ","連語","ままよ・どうにでもなれ","277"],
+["さ",20,0,"さもあり","連語","その通りだ・もつともだ","276"],
+["さ",20,0,"さもありぬべし","連語","いかにもそうに違いない","276"],
+["さ",20,0,"さもあれ","連語","ままよ・どうにでもなれ","277"],
+["さ",20,0,"さもいはれたり","連語","いかにも言われる通りだ・もつともだ","276"],
+["さ",20,0,"さもこそは","連語","いかにもその通りだ","277"],
+["さ",20,0,"さもこそはあれ","連語","いかにもその通りだ","277"],
+["さ",20,0,"さもさうず","連語","そうではありません・とんでもないことです","277"],
+["さ",20,0,"さやかなり","形動","はつきりしている・澄んでいる","230"],
+["さ",20,0,"さやけし","形","さわやかだ・はつきりしている","230"],
+["さ",20,0,"さらず","連語","そうではない・どうしようもない","152"],
+["さ",20,0,"さらで","連語","そうでなくて","259"],
+["さ",20,0,"さらでも","連語","そうでなくても","259"],
+["さ",20,290,"さらなり","形動","言うまでもない","265"],
+["さ",20,307,"さらに","副","決して","283","※打消を伴う用法。"],
+["さ",20,0,"さらにもあらず","連語","言うまでもない・もちろんだ","265"],
+["さ",20,0,"さらにもいはず","連語","言うまでもない・もちろんだ","265"],
+["さ",20,0,"さらぬ","連語","そうではない・（多く「えさらぬ」の形で）避けられない","152"],
+["さ",20,0,"さらぬだに","連語","そうでなくてさえ","152"],
+["さ",20,0,"さらぬわかれ","連語","死別","152"],
+["さ",20,0,"さらば","接続","それなら","259"],
+// p.21 (37語)
+["さ",21,283,"さり","動","そうだ","259"],
+["さ",21,0,"さりとて","接続","そうかといつて","259"],
+["さ",21,325,"さりぬべし","連語","（そうであるのが）適当だ","296"],
+["さ",21,154,"さる","動・連体","避ける・（その時に）なる・もつともな","152"],
+["さ",21,0,"さるに","接続","ところが","291"],
+["さ",21,318,"さるは","接続","そうはいつても・というのは","291"],
+["さ",21,0,"さるべき","連語","そうなるはずの・相当な","152"],
+["さ",21,0,"さるべきにやありけむ","連語","そうなるはずの運命だつたのだろうか","152"],
+["さ",21,0,"さるものにて","連語","言うまでもなく","153"],
+["さ",21,0,"さるを","接続","そうではあるが・ところが","291"],
+["さ",21,0,"されど","接続","しかし","291"],
+["さ",21,0,"されども","接続","しかし","291"],
+["さ",21,317,"されば","接続・感","だから・いつたい","290"],
+["さ",21,0,"さればこそ","連語","やはり思つた通りだ","290"],
+["さ",21,0,"さればよ","連語","やはり思つた通りだ","290"],
+["し",21,0,"しからば","接続","もしそうなら","290"],
+["し",21,148,"したたむ","動","処理する・取り締まる","148"],
+["し",21,160,"しどけなし","形","だらしがない・無造作だ","157"],
+["し",21,256,"しな","名","身分・段・品位","236"],
+["し",21,153,"しのぶ","動","我慢する・懐かしく思う","151"],
+["し",21,0,"しひて","副","無理に","167"],
+["し",21,68,"しほたる","動","海水に濡れてしずくが垂れる・濡れる","86"],
+["し",21,0,"じやうずめかし","形","上流人らしい・上流人らしく振る舞う","317"],
+["し",21,0,"しりそむ","動","知り始める","322"],
+["し",21,0,"しる","動","治める・領有する","187"],
+["し",21,229,"しるし","形","はつきりしている・その通りだ","216"],
+["し",21,0,"しるし","名","効験・効能・（神仏などの）ご利益・前兆","217"],
+["し",21,229,"しろし","形","はつきりしている・その通りだ","216"],
+["し",21,195,"しろしめす","動（敬語）","ご存じである","186・333"],
+["し",21,347,"〜しろふ","接尾","（互いに）〜（し）あう","321"],
+["す",21,0,"すかす","動","だます・おだてる・なだめる","149"],
+["す",21,0,"すぎがてに","連語","通り過ぎることができなくて","319"],
+["す",21,0,"すきがまし","形","色好みだ","89"],
+["す",21,0,"すきごと","名","色事・物好きなこと","89"],
+["す",21,71,"すきずきし","形","好色めいている・風流だ","88"],
+["す",21,0,"すきもの","名","色好み・風流人","89"],
+["す",21,177,"すくよかなり","形動","しつかりしている・無愛想だ","170"],
+// p.22 (36語)
+["す",22,177,"すぐよかなり","形動","しつかりしている・無愛想だ","170"],
+["す",22,163,"すごし","形","もの寂しい・ぞつとするほどすばらしい","159"],
+["す",22,0,"すさびごと","名","気まぐれな遊び","215"],
+["す",22,0,"すさび","名","気まぐれ","215"],
+["す",22,227,"すさぶ","動","興じる","215"],
+["す",22,28,"すさまじ","形","殺風景だ・興ざめだ","56"],
+["す",22,0,"すさみ","名","気まぐれ","215"],
+["す",22,0,"すさむ","動","興じる・嫌つて避ける","215"],
+["す",22,180,"すずろなり","形動","むやみに・思いがけない・いい加減だ","172"],
+["す",22,0,"ずちなし","形","どうしようもない","240"],
+["す",22,55,"すなはち","副・名・接続","すぐに・瞬間","74"],
+["す",22,261,"すべ","名","手段・方法","240"],
+["す",22,0,"すべなし","形","どうしようもない","240"],
+["す",22,152,"すまふ","動","争う・抵抗する・辞退する","150"],
+["せ",22,264,"せうそく","名","手紙・取次ぎ・来意","242"],
+["せ",22,264,"せうそこ","名","手紙・取次ぎ・来意","242"],
+["せ",22,252,"せちなり","形動","ひどい・しきりに・重要だ","234"],
+["せ",22,252,"せつなり","形動","ひどい・しきりに・重要だ","234"],
+["せ",22,327,"せむかたなし","連語→形","どうしようもない","297"],
+["せ",22,0,"せむかたもなし","連語","どうしようもない","297"],
+["せ",22,309,"せめて","副","無理に","284"],
+["せ",22,327,"せんかたなし","連語→形","どうしようもない","297"],
+["せ",22,0,"せんかたもなし","連語","どうしようもない","297"],
+["そ",22,200,"そうず","動（敬語）","申し上げる・奏上する・演奏する","191・335"],
+["そ",22,0,"そこはかと","副","どこがどうであるかと・明らかには","92"],
+["そ",22,76,"そこはかとなし","形","とりとめもない","92"],
+["そ",22,52,"そこら","副","たくさん","72"],
+["そ",22,180,"そぞろなり","形動","むやみに・思いがけない・いい加減だ","172"],
+["そ",22,253,"そのかみ","名","その当時","234"],
+["そ",22,0,"そばむ","動","ひがむ・そむける","218"],
+["そ",22,348,"〜そむ","接尾","〜（し）始める・初めて〜（する）","322"],
+["そ",22,0,"そら","名","雰囲気・境遇","307"],
+["そ",22,333,"そら〜","接頭","うその・根拠がない・何となく","306"],
+["そ",22,0,"そらおそろし","形","何となく恐ろしい","307"],
+["そ",22,0,"そらごと","名","うそ・偽り","306"],
+["そ",22,0,"そらだき","名","どこからともなく匂つてくるように香をたくこと・また、その香り","306"],
+// p.23 (34語)
+["そ",23,0,"そらだきす","動","どこからともなく匂つてくるように香をたく","306"],
+["そ",23,0,"そらだきもの","名","どこからともなく匂つてくるようにたいた香","306"],
+["そ",23,0,"そらだのみ","名","あてにならないことを期待すること","306"],
+["そ",23,0,"そらだのめ","名","から約束","306"],
+["そ",23,0,"そらなり","形動","うわのそらだ","307"],
+["そ",23,0,"そらね【空音】","名","鳴きまね・そら耳","307"],
+["そ",23,0,"そらね【空寝】","名","狸寝入り","307"],
+["そ",23,0,"それ","接続","そもそも","269"],
+["た",23,244,"たいだいし","形","とんでもない・もつてのほかだ","228"],
+["た",23,205,"たいまつる","動（敬語）","さし上げる・（お）〜申し上げる・お召しになる・めしあがる・お乗りになる","196・338"],
+["た",23,0,"たうぶ","動（敬語）","お与えになる・お〜になる","194"],
+["た",23,313,"たえて","副","全く","287","※打消を伴う用法。"],
+["た",23,296,"ただ","副","直接","271"],
+["た",23,0,"ただうど","名","普通の人・一般の貴族","271"],
+["た",23,0,"ただならず","連語","並々でない・心ひかれる・（主に「ただならずなる」の形で）妊娠する","271"],
+["た",23,296,"ただなり","形動","普通だ","271"],
+["た",23,0,"ただびと","名","普通の人・一般の貴族","271"],
+["た",23,332,"たち〜","接頭","（意味を強める）","305"],
+["た",23,0,"たちおくる","動","遅くなる・先立たれる","305"],
+["た",23,0,"たちこむ","動","混雑する","305"],
+["た",23,0,"たちそふ","動","加わる・付き添う","305"],
+["た",23,0,"たちならす","動","馴れ親しませる","305","※一般古語では自動詞「いつも通う・踏みならす・親しみ馴れる」が主。"],
+["た",23,0,"たちわかる","動","別れる","305"],
+["た",23,344,"〜だつ","接尾","〜のように見える・〜めく・〜がかる","318"],
+["た",23,262,"たづき","名","手段・頼る所","240"],
+["た",23,0,"たてまつらす","動（敬語）","さし上げる・お〜申し上げる","196"],
+["た",23,205,"たてまつる","動（敬語）","さし上げる・（お）〜申し上げる・お召しになる・めしあがる・お乗りになる","196・338"],
+["た",23,284,"たのむ","動","あてにする・あてにさせる","260"],
+["た",23,0,"たのもし","形","頼りになる・期待できる","260"],
+["た",23,149,"たばかる","動","策をめぐらす・計画する","148"],
+["た",23,213,"たふ","動","我慢する・能力がある","205"],
+["た",23,0,"たぶ","動（敬語）","お与えになる・お〜になる","194"],
+["た",23,0,"たへかぬ","動","堪えられない","320"],
+["た",23,0,"たまはす","動（敬語）","お与えになる","194"],
+// p.24 (36語)
+["た",24,0,"たまはる","動（敬語）","いただく・〜ていただく・〜てくださる","194"],
+["た",24,203,"たまふ","動（敬語）","くださる・〜なさる・〜（さ）せていただく","194・337"],
+["た",24,0,"たゆ","動","途絶える・絶える・なくなる","205・287・298"],
+["た",24,0,"たゆみなし","形","怠りない・油断ない","207"],
+["た",24,215,"たゆむ","動","油断する・油断させる","207"],
+["た",24,183,"たより","名","よりどころ・つて・機会","175"],
+["ち",24,92,"ちぎり","名","約束・前世からの因縁","103"],
+["ち",24,0,"ちぎる","動","約束する・夫婦の誓いをする","103"],
+["つ",24,335,"つい〜","接頭","そのまま・さつと・ちよつと","309"],
+["つ",24,0,"ついくぐる","動","さつとくぐる","309"],
+["つ",24,0,"ついたつ","動","さつと立つ","309"],
+["つ",24,42,"ついで","名","順序・機会","65"],
+["つ",24,0,"ついゐる","動","ちよつと座る","309"],
+["つ",24,202,"つかうまつる","動（敬語）","お仕えする・（お）〜申し上げる","193・336"],
+["つ",24,0,"つかはす","動","派遣なさる・やる","112"],
+["つ",24,0,"つかへまつる","動（敬語）","お仕えする・（お）〜申し上げる","193"],
+["つ",24,0,"つかまつる","動（敬語）","お仕えする・（お）〜申し上げる","193"],
+["つ",24,350,"〜づから","接尾","〜によつて・〜をもつて・〜で","324"],
+["つ",24,0,"つきかげ","名","月光・月の姿・月光に照らされた姿","69"],
+["つ",24,0,"つきごろ","名","数か月来","67"],
+["つ",24,0,"つきしろふ","動","（肩・膝などを）つつきあう","321"],
+["つ",24,110,"つきづきし","形","似つかわしい","118"],
+["つ",24,0,"つきなし","形","不似合いだ・取り付く島がない","118"],
+["つ",24,0,"つつまし","形","気が引ける","204"],
+["つ",24,211,"つつむ","動","はばかる・包み隠す","204"],
+["つ",24,0,"つと","副","じつと・ぴつたりと・さつと","69"],
+["つ",24,0,"つとに","副","朝早く","69"],
+["つ",24,48,"つとめて","名","早朝・翌早朝","69"],
+["つ",24,0,"つみ","名","犯罪・罰・欠点","243"],
+["つ",24,292,"つゆ","名・副","わずか（なもの）・全く","268","※「全く」は打消を伴う用法。"],
+["つ",24,0,"つゆけし","形","露に濡れてしつとりしている・涙がちだ","268"],
+["つ",24,31,"つらし","形","薄情だ・恨めしい","58"],
+["つ",24,0,"つれづれ","名","所在なさ","94"],
+["つ",24,0,"つれづれと","副","所在なげに・物思いに沈んで","94"],
+["つ",24,79,"つれづれなり","形動","所在ない","94"],
+["つ",24,0,"つれなし","形","よそよそしい・平気だ","58"],
+// p.25 (35語)
+["て",25,40,"て","名","筆跡・手段・手傷","64"],
+["て",25,223,"てうず","動","（こしらえ）整える・調伏する・懲らしめる","212"],
+["て",25,0,"てづから","副","自分の手で・自分自身で","324"],
+["と",25,0,"と","副","ああ・あのように","274"],
+["と",25,322,"とあり","連語","ああだ","294"],
+["と",25,0,"とありかかり","連語","ああだこうだ","294"],
+["と",25,265,"とが","名","罪・欠点","242"],
+["と",25,0,"とがむ","動","非難する・怪しむ・気にかける","243"],
+["と",25,0,"ときめかす","動","寵愛する","81"],
+["と",25,59,"ときめく","動","寵愛を受ける・時勢にあつて栄える","80"],
+["と",25,0,"とく","副","すぐに","219"],
+["と",25,0,"ところう","動","得意になる","202"],
+["と",25,0,"ところえがほ","名","わがもの顔","202"],
+["と",25,0,"ところえがほなり","形動","わがもの顔だ","202"],
+["と",25,165,"ところせし","形","窮屈だ・いばつている・大げさだ","160"],
+["と",25,232,"とし","形","速い・すぐに","218"],
+["と",25,45,"としごろ","名","長年・数年来","67"],
+["と",25,349,"どち","名","〜の仲間・〜同士","323"],
+["と",25,349,"〜どち","接尾","〜の仲間・〜同士","323"],
+["と",25,0,"とふ","動","尋ねる・とむらう","42"],
+["と",25,7,"とぶらふ","動","見舞う・とむらう","42"],
+["と",25,0,"とまれかうまれ","連語","ともかくも","294"],
+["と",25,249,"とみなり","形動","急だ・急には","232"],
+["と",25,0,"ともあれかくもあれ","連語","ともかくも","294"],
+["と",25,239,"ともし","形","貧しい・乏しい・うらやましい","223"],
+["と",25,0,"とよむ","動","鳴り響く・大声をあげる","43"],
+["と",25,0,"とりなす","動","（〜の状態に）変える・取り扱う","325"],
+["な",25,315,"な〜（そ）","副","〜てくれるな","288"],
+["な",25,122,"なかなかなり","形動","中途半端だ・かえつて","126"],
+["な",25,3,"ながむ","動","物思いに沈む・吟じる","39"],
+["な",25,0,"ながめ","名","物思い・長雨","39"],
+["な",25,90,"なさけ","名","風流心・思いやり","101"],
+["な",25,0,"なさけなし","形","思いやりがない・情愛に欠ける・風流心に欠ける","101"],
+["な",25,351,"〜なす","接尾","ことさら〜する・わざと〜する・〜つくる・〜の状態にする","325"],
+["な",25,0,"なぞ","連語・副","何か・何ごとか・どうして〜か・どうして〜か、いや〜","180"],
+// p.26 (36語)
+["な",26,24,"なつかし","形","親しみが持てる・慕わしい","53"],
+["な",26,0,"なづさふ","動","慣れ親しむ","53"],
+["な",26,0,"なづむ","動","滞る・悩み苦しむ・執着する・こだわる","45"],
+["な",26,0,"なでふ","副・連体","どうして〜か、いや〜・何という","181"],
+["な",26,0,"なでふことかあらむ","連語","どれほどのことがあろうか、いやどれほどのこともない","181"],
+["な",26,0,"など","副","どうして〜か・どうして〜か、いや〜","180"],
+["な",26,0,"などか","連語・副","どうして〜か・どうして〜か、いや〜","180"],
+["な",26,0,"などて","連語・副","どうして〜か・どうして〜か、いや〜","180"],
+["な",26,0,"などてか","連語","どうして〜か、いや〜","180"],
+["な",26,0,"ななめなり","形動","並一通りだ・並々でない","231","※「並々でない」は打消を伴う用法。"],
+["な",26,0,"なにか","連語・副","どうして〜か・どうして〜か、いや〜","180"],
+["な",26,0,"なのめならず","連語","並一通りでない・格別だ","231"],
+["な",26,248,"なのめなり","形動","平凡だ・いい加減だ・格別だ","231","※「格別だ」は打消を伴う用法。"],
+["な",26,124,"なべて","副","一般に・一面に・並一通りに","128"],
+["な",26,0,"なべてならず","連語","並一通りではない","128"],
+["な",26,50,"なほ","副","やはり・いつそう","70"],
+["な",26,175,"なほざりなり","形動","いい加減だ・何気ない・あつさりしている","169"],
+["な",26,0,"なほし","形","まつすぐだ","71"],
+["な",26,336,"なま〜","接頭","未熟な・不完全な・若い・何となく","310"],
+["な",26,0,"なまがくしやう","名","若い学生","310"],
+["な",26,0,"なまかくす","動","何となく秘密にしている","310"],
+["な",26,0,"なまかたほなり","形動","何となく不完全だ","310"],
+["な",26,0,"なまさぶらひ","名","未熟な侍・若侍","310"],
+["な",26,0,"なまはしたなし","形","何となくきまりが悪い","310"],
+["な",26,0,"なまむつかし","形","何となく面倒だ","310"],
+["な",26,19,"なまめかし","形","優雅だ・若々しい・みずみずしい","50"],
+["な",26,0,"なまめく","動","若々しく優美だ・上品だ・優雅だ","50"],
+["な",26,0,"なめげなり","形動","無礼だ","221"],
+["な",26,236,"なめし","形","無礼だ","221"],
+["な",26,0,"なやまし","形","（病気などで）気分が悪い","45"],
+["な",26,12,"なやむ","動","苦しむ・病気になる","45"],
+["な",26,0,"ならひ","名","定め・理由","208","※一般古語では「習慣・しきたり・運命・定め」が基本。"],
+["な",26,216,"ならふ","動","なじむ・慣れる・習う","208"],
+["な",26,0,"なんぞ","連語・副","何か・何ごとか・どうして〜か・どうして〜か、いや〜","180"],
+["に",26,0,"にくさげなり","形動","いかにも憎らしい・いかにも醜悪だ","315"],
+["に",26,0,"にくし","形","嫌だ・癪にさわる","48"],
+// p.27 (35語)
+["に",27,0,"にげなし","形","似合わない・ふさわしくない","119"],
+["に",27,111,"になし","形","たぐいない・すばらしい","119"],
+["に",27,0,"にほひ","名","つやつやした美しさ・栄光","81"],
+["に",27,0,"にほひやかなり","形動","はなやかだ","81"],
+["に",27,60,"にほふ","動","美しく輝く・美しく咲く・恩恵が及ぶ","81"],
+["ぬ",27,0,"ぬ","動","寝る","187"],
+["ね",27,0,"ね","名","虫などの比較的小さな音や声","68"],
+["ね",27,0,"ねたげなり","形動","憎らしいほど立派だ","163"],
+["ね",27,169,"ねたし","形","癪だ・ねたましくなるほどすばらしい","163"],
+["ね",27,0,"ねたむ","動","うらめしく思う・くやしがる","163"],
+["ね",27,0,"ねぢけがまし","形","ひねくれている（ようだ）","314"],
+["ね",27,0,"ねになく","連語","声をあげて泣（鳴）く","294"],
+["ね",27,0,"ねのみなく","連語","声をあげて泣（鳴）いてばかりいる","295"],
+["ね",27,99,"ねぶ","動","おとなびる・年をとる","110"],
+["ね",27,0,"ねもなく","連語","声をあげて泣（鳴）く","294"],
+["ね",27,323,"ねをなく","連語","声をあげて泣（鳴）く","294"],
+["ね",27,0,"ねをのみなく","連語","声をあげて泣（鳴）いてばかりいる","295"],
+["ね",27,174,"ねんごろなり","形動","一途だ・丁寧だ・親密だ","168"],
+["ね",27,4,"ねんず","動","（神仏に）祈る・我慢する","40"],
+["の",27,0,"のたまはす","動（敬語）","おつしやる","183"],
+["の",27,0,"のたまふ","動（敬語）","おつしやる","183"],
+["の",27,8,"ののしる","動","大声で騒ぐ・評判が高い","42"],
+["の",27,0,"のわきだつ","動","野分（台風）のような風が吹く","319"],
+["は",27,0,"はかなくなる","連語","死ぬ","114・298"],
+["は",27,103,"はかなし","形","頼りない・ちよつとした","114"],
+["は",27,0,"はかなしごと","名","取るに足りないこと・弱音","114"],
+["は",27,0,"はかなむ","動","頼りなく思う","114"],
+["は",27,104,"はかばかし","形","はつきりしている・しつかりしている","114"],
+["は",27,0,"はした","名","中途半端・どつちつかずのこと","126"],
+["は",27,121,"はしたなし","形","間が悪い・無遠慮だ","126"],
+["は",27,0,"はしたなり","形動","（中途半端で）落ち着かない・間が悪い","126"],
+["は",27,301,"はた","副・接続","〜もまた・それでもやはり","278"],
+["は",27,0,"はたまた","連語・副","それともまた","278"],
+["は",27,0,"はぢがまし","形","恥ずかしい（ようだ）","314"],
+["は",27,69,"はつ","動","終わる","87・298"],
+// p.28 (37語)
+["は",28,0,"はづ","動","恥じる・遠慮する","51"],
+["は",28,21,"はづかし","形","（こちらが気がひけるほど相手が）立派だ・気後れする","51"],
+["は",28,0,"はづかしむ","動","恥をかかせる・けがす","51"],
+["は",28,206,"はべり","動（敬語）","お仕えする・ございます・（〜で）ございます","197・339"],
+["は",28,0,"はらあし","連語","おこりつぽい","125"],
+["は",28,259,"はらから","名","兄弟姉妹","239"],
+["ひ",28,0,"ひがおぼえ","名","記憶間違い","140"],
+["ひ",28,0,"ひがぎき","名","聞き間違い","140"],
+["ひ",28,0,"ひかげ","名","日光","69"],
+["ひ",28,139,"ひがこと","名","間違い","140"],
+["ひ",28,139,"ひがごと","名","間違い","140"],
+["ひ",28,140,"ひがひがし","形","ひねくれている","140"],
+["ひ",28,0,"ひがみみ","名","聞き間違い","140"],
+["ひ",28,0,"ひがむ","動","ゆがむ・ゆがめる","141"],
+["ひ",28,0,"ひがめ","名","見間違い","140"],
+["ひ",28,0,"ひきしろふ","動","引つ張りあう","321"],
+["ひ",28,0,"ひきゐる","動","連れていく・従える","108"],
+["ひ",28,0,"ひくらし","副","一日中","284"],
+["ひ",28,0,"ひぐらし","副","一日中","284"],
+["ひ",28,0,"ひごろ","名","数日・数日来","67"],
+["ひ",28,0,"ひじりだつ","動","高僧らしく見える","319"],
+["ひ",28,0,"ひそかなり","形動","こつそり","131"],
+["ひ",28,0,"ひとのがり","連語","人のもとへ","313"],
+["ひ",28,0,"ひとひ","名","先日","284"],
+["ひ",28,0,"ひとめかし","形","人並みらしい・一人前だ","317"],
+["ひ",28,0,"ひとめかす","動","人並みに扱う・一人前に扱う","316"],
+["ひ",28,0,"ひとめく","動","人間のようになる","316"],
+["ひ",28,0,"ひとやり","名","自分の意志ではなく他人から強制されてすること","292"],
+["ひ",28,319,"ひとやりならず","連語","自分のせいで","292"],
+["ひ",28,0,"ひとわろし","形","みつともない・体裁が悪い","125"],
+["ひ",28,0,"ひなぶ","動","田舎めいている","97"],
+["ひ",28,308,"ひねもす","副","一日中","284"],
+["ひ",28,308,"ひねもすに","副","一日中","284"],
+["ひ",28,0,"ひひとひ","名","一日中","284"],
+["ひ",28,0,"びんあし","連語","都合が悪い・不都合だ","253"],
+["ひ",28,279,"びんなし","連語→形","不都合だ","253"],
+["ひ",28,0,"びんよし","連語","都合がよい・具合がよい","253"],
+// p.29 (34語)
+["ふ",29,0,"ふ","動","（時間が）たつ・月日を過ごす","262"],
+["ふ",29,0,"ふす","動","ひれ伏す・寝る・寝かせる","187"],
+["ふ",29,0,"ふびんなり","形動","都合が悪い・かわいそうだ","253"],
+["ふ",29,81,"ふみ","名","書物・手紙・漢詩文","95"],
+["ふ",29,287,"ふる【古・旧】","動","古びる・老いる","262"],
+["ふ",29,0,"ふる【降】","動","（涙が）流れ落ちる","263"],
+["ふ",29,0,"ふる【触】","動","触れる・出会う","263"],
+["ふ",29,270,"ふるさと","名","旧都・昔馴染みの地","246"],
+["ふ",29,0,"ふるめかし","形","古風だ・古くさい","91"],
+["ほ",29,93,"ほい","名","本来の志・真意","104"],
+["ほ",29,0,"ほいなし","形","残念だ・不本意だ","104"],
+["ほ",29,260,"ほだし","名","足手まとい","239"],
+["ほ",29,0,"ほだす","動","束縛する・人情でからむ","239"],
+["ほ",29,182,"ほど","名","時間・間・ころ・距離・あたり・年齢・身分・程度","174"],
+["ほ",29,0,"ほどなし","形","間もない","174"],
+["ほ",29,0,"ほどに","接助","順接（〜ので）・逆接（〜のに）","174","※一般古語では「〜ときに・〜うちに」（時）も頻出。"],
+["ほ",29,334,"ほの〜","接頭","ほのかに・かすかに・わずかに","308"],
+["ほ",29,0,"ほのきく","動","かすかに聞く","308"],
+["ほ",29,0,"ほのきこゆ","動","かすかに聞こえる","308"],
+["ほ",29,0,"ほのぐらし","形","薄暗い","309"],
+["ほ",29,0,"ほのしる","動","かすかに知る","308"],
+["ほ",29,0,"ほのみゆ","動","かすかに見える","308"],
+["ほ",29,0,"ほのみる","動","かすかに見る","308"],
+["ほ",29,0,"ほのめく","動","ほのかにあらわれる","316"],
+["ほ",29,93,"ほんい","名","本来の志・真意","104"],
+["ま",29,98,"まうく","動","用意する・授かる","110"],
+["ま",29,0,"まうけ","名","用意・饗応・食物（の用意）","110"],
+["ま",29,0,"まうけのきみ","名","世継ぎの皇子・皇太子","110"],
+["ま",29,0,"まうす","動（敬語）","申し上げる・〜申し上げる","191"],
+["ま",29,0,"まうづ","動（敬語）","参詣する・参上する","195"],
+["ま",29,0,"まかづ","動（敬語）","退出申し上げる・お暇をいただく","192"],
+["ま",29,201,"まかる","動（敬語）","退出申し上げる・参ります・〜ます","192・336"],
+["ま",29,245,"まさなし","形","みつともない","228"],
+["ま",29,0,"まします","動（敬語）","いらつしやる・おいでになる・〜（て）いらつしやる・お〜になる","183"],
+// p.30 (36語)
+["ま",30,0,"ます","動（敬語）","いらつしやる・おいでになる・〜（て）いらつしやる・お〜になる","183"],
+["ま",30,0,"また","副・接続","再び・その上に","278"],
+["ま",30,275,"まだき","副","まだその時期でないうちに","250"],
+["ま",30,0,"まだきに","副","まだその時期でないうちに","250"],
+["ま",30,0,"まだきも","副","まだその時期でないうちに","250"],
+["ま",30,237,"またし","形","完全だ・決して","222","※「決して」は副詞＋打消を伴う用法。"],
+["ま",30,0,"まだし","形","まだその時期でない・未熟だ","250"],
+["ま",30,112,"またなし","連語→形","またとない","119"],
+["ま",30,0,"まちかてに","連語","待つことができなくて・待ちかねて","319"],
+["ま",30,0,"まちがてに","連語","待つことができなくて・待ちかねて","319"],
+["ま",30,0,"まちかぬ","動","待つのに堪えられない","320"],
+["ま",30,0,"まつたうす","動","完全に果たす・成し遂げる","222"],
+["ま",30,237,"まつたし","形","完全だ・決して","222","※「決して」は副詞＋打消を伴う用法。"],
+["ま",30,0,"まどし","形","貧しい・不十分だ","223"],
+["ま",30,0,"まどはす","動","迷わす","214"],
+["ま",30,225,"まとふ","動","迷う・ひどく〜（する）","214","※冊子印字は濁点なし「まとふ」。一般古語では「まどふ」（惑ふ）。「まとふ」は本来「纏ふ」。"],
+["ま",30,225,"まどふ","動","迷う・ひどく〜（する）","214"],
+["ま",30,217,"まねぶ","動","まねる・伝える","208"],
+["ま",30,10,"まぼる","動","じつと見つめる・世話をする","44"],
+["ま",30,0,"まめごころ","名","まじめな心・忠誠心","132"],
+["ま",30,0,"まめごと","名","まじめなこと・公務","132"],
+["ま",30,0,"まめだつ","動","まじめになる・まじめに振る舞う","132"],
+["ま",30,130,"まめなり","形動","忠実だ・実用的だ","132"],
+["ま",30,0,"まめびと","名","まじめな人","132"],
+["ま",30,0,"まめまめし","形","忠実だ・実用的だ","132"],
+["ま",30,0,"まめやかなり","形動","まじめだ・忠実だ・本格的だ","132"],
+["ま",30,10,"まもる","動","じつと見つめる・世話をする","44"],
+["ま",30,0,"まゐらす","動（敬語）","さし上げる・してさし上げる・（お）〜申し上げる","195"],
+["ま",30,204,"まゐる","動（敬語）","参上する・さし上げる・めしあがる・〜（て）さし上げる","195・338"],
+["み",30,0,"みかぬ","動","見るに忍びない","320"],
+["み",30,0,"みぐるし","形","みつともない・見るにしのびない","220"],
+["み",30,0,"みす","動","見せる","78"],
+["み",30,129,"みそかなり","形動","こつそり","131"],
+["み",30,0,"みそむ","動","初めて見る・初めて愛情を交わす","322"],
+["み",30,0,"みだりがはし","形","乱雑だ","219"],
+["み",30,87,"みち","名","道理・政道・手段・方法・仏道","99"],
+// p.31 (35語)
+["み",31,0,"みちみちし","形","道理にかなつている","99"],
+["み",31,0,"みづから","名・副","自分・自分から","177"],
+["み",31,0,"みなす","動","そのように見る・世話をする","325","※冊子印字どおり（「世話をする」は本来「みる」の代表義）。"],
+["み",31,0,"みまかる","動","死ぬ","192"],
+["み",31,84,"みやび","名","風雅","97"],
+["み",31,0,"みやびかなり","形動","上品で優雅だ","97"],
+["み",31,0,"みやびやかなり","形動","上品で優雅だ","97"],
+["み",31,0,"みやぶ","動","宮廷風だ・優雅だ","97"],
+["み",31,0,"みゆ","動","見える・見られる・結婚する","78"],
+["み",31,56,"みる","動","結婚する・理解する・世話をする","78"],
+["む",31,0,"むかしおぼゆ","連語","古風に思われる","150"],
+["む",31,238,"むくつけし","形","気味が悪い・無骨だ","222"],
+["む",31,0,"むくむくし","形","気味が悪い","223"],
+["む",31,80,"むげなり","形動","全くひどい・身分が低い","94"],
+["む",31,0,"むげに","副","むやみに・全然","95"],
+["む",31,214,"むすぶ","動","すくいあげる・作る","206"],
+["む",31,36,"むつかし","形","不快だ・恐ろしい","61","※一般古語では「面倒だ・煩わしい」も頻出。"],
+["む",31,0,"むつかしげなり","形動","不快な様子だ・面倒そうだ","61"],
+["む",31,0,"むつかる","動","不快に思う・機嫌をそこねる","61"],
+["む",31,272,"むべ","副","なるほど","248"],
+["む",31,0,"むべなり","形動","もつともだ","248"],
+["む",31,0,"むべむべし","形","もつともらしい・頼もしい","248"],
+["む",31,0,"むらさきだつ","動","紫がかる","318"],
+["め",31,343,"〜めかし","接尾","〜のようだ・〜らしい","317"],
+["め",31,0,"めかる","動","目を離す・疎遠になる","153"],
+["め",31,0,"めかれ","名","目を離すこと・疎遠になること","153"],
+["め",31,342,"〜めく","接尾","〜のようになる・〜らしくなる・〜風だ・〜づく","316"],
+["め",31,164,"めざまし","形","心外だ・すばらしい","160"],
+["め",31,193,"めす","動（敬語）","お呼びになる・お取り寄せになる・めし上がる・お召しになる・お乗りになる","185・332"],
+["め",31,210,"めづ","動","心がひかれる・愛する","203"],
+["め",31,0,"めづらかなり","形動","普通と違つている・珍奇だ","53"],
+["め",31,23,"めづらし","形","すばらしい・めつたにない","52"],
+["め",31,18,"めでたし","形","すばらしい","49"],
+["め",31,0,"めのがり","連語","女のもとへ","313"],
+["め",31,234,"めやすし","形","見苦しくない","220"],
+// p.32 (37語)
+["も",32,338,"もて〜","接頭","（意味を強める・語調を整える）","312"],
+["も",32,0,"もてあそぶ","動","相手にして楽しむ・大切に扱う","312"],
+["も",32,0,"もてあつかふ","動","世話をする・もてあます","312"],
+["も",32,0,"もてかくす","動","そつと隠す・上手に隠す","312"],
+["も",32,0,"もてかしづく","動","大切に世話をする","312"],
+["も",32,0,"もてさわぐ","動","もてはやす","312"],
+["も",32,220,"もてなす","動","取り計らう・もてはやす","210"],
+["も",32,0,"もどく","動","まねる・非難する","208"],
+["も",32,337,"もの〜","接頭","どことなく・何となく・何かにつけて","311"],
+["も",32,0,"ものあはれなり","形動","何となくしみじみとした感じだ","311"],
+["も",32,0,"ものいみ","名","斎戒・物忌みの文字を書いた札","86"],
+["も",32,0,"ものうし","形","何となくつらい","164・311"],
+["も",32,0,"ものぐるほし","形","正気を失つたようだ","311"],
+["も",32,0,"ものし","形","気に入らない・不気味だ","149"],
+["も",32,150,"ものす","動","ある・いる・〜（で）ある","149"],
+["も",32,0,"ものはかなし","形","何となく頼りなさそうだ","311"],
+["も",32,0,"ものむつかし","形","何となく嫌だ・何となく気味が悪い","311"],
+["も",32,0,"ものものし","形","いかめしい・大げさだ","224"],
+["や",32,43,"やう","名","様子・理由・〜こと","66"],
+["や",32,0,"やうこそは","連語","何かわけ（理由）があるのだろう","66"],
+["や",32,0,"やうこそはあらめ","連語","何かわけ（理由）があるのだろう","66"],
+["や",32,0,"やうごとなし","形","たいそう尊い・やむをえない","88"],
+["や",32,51,"やうやう","副","次第に","71"],
+["や",32,0,"やうやく","副","次第に","71"],
+["や",32,54,"やがて","副","そのまま・すぐに","73"],
+["や",32,0,"やごとなし","形","たいそう尊い・やむをえない","88"],
+["や",32,22,"やさし","形","恥ずかしい・堪え難い・優美だ","52"],
+["や",32,0,"やすい","名","安眠","245"],
+["や",32,212,"やすらふ","動","ためらう・休む","204"],
+["や",32,0,"やつす","動","目立たぬようにする","83・298"],
+["や",32,62,"やつる","動","地味（粗末）な服装になる","82"],
+["や",32,273,"やはら","副","そつと静かに","248"],
+["や",32,219,"やむ【止】","動","終わる・治る","210"],
+["や",32,0,"やむ【病】","動","病気になる・思い悩む","210"],
+["や",32,70,"やむごとなし","形","たいそう尊い・やむをえない","88"],
+["や",32,0,"やや","副","次第に・少し","71"],
+["や",32,0,"やらむかたなし","連語","（心の）晴らしようがない","297"],
+// p.33 (37語)
+["や",33,0,"やらんかたなし","連語","（心の）晴らしようがない","297"],
+["や",33,101,"やる【遣】","動","行かせる・送る・導き入れる・〜（し）きる","112"],
+["や",33,0,"やる【破】","動","破る・壊す","112"],
+["や",33,326,"やるかたなし","連語→形","（心の）晴らしようがない","296"],
+["や",33,273,"やをら","副","そつと静かに","248"],
+["や",33,70,"やんごとなし","形","たいそう尊い・やむをえない","88"],
+["ゆ",33,162,"ゆかし","形","見たい・聞きたい・知りたい・心がひかれる","158"],
+["ゆ",33,0,"ゆかしがる","動","知りたがる・見たがる・聞きたがる","159"],
+["ゆ",33,0,"ゆかしげなり","形動","知りたそうだ・見たそうだ・聞きたそうだ","159"],
+["ゆ",33,0,"ゆかしさ","名","知りたさ・見たさ・聞きたさ・読みたさ","159"],
+["ゆ",33,0,"ゆかり","名","縁故","241"],
+["ゆ",33,0,"ゆくりかなり","形動","思いがけない・突然だ","229"],
+["ゆ",33,246,"ゆくりなし","形","思いがけない・突然だ","229"],
+["ゆ",33,0,"ゆくりもなし","形","思いがけない・突然だ","229"],
+["ゆ",33,0,"ゆふ","動","結ぶ・組み立てる","206"],
+["ゆ",33,312,"ゆめ","副","決して","286","※禁止・打消を伴う用法。"],
+["ゆ",33,0,"ゆめゆめ","副","決して","287","※禁止・打消を伴う用法。"],
+["ゆ",33,161,"ゆゆし","形","不吉だ・すばらしい","158"],
+["ゆ",33,0,"ゆゆしげなり","形動","ひどい様子だ・立派な様子だ","158"],
+["ゆ",33,136,"ゆゑ","名","理由・由緒・風情","137"],
+["ゆ",33,0,"ゆゑだつ","動","由緒（わけ）ありげに振る舞う・気取る","137"],
+["ゆ",33,0,"ゆゑづく","動","由緒ありげだ・趣がある","137"],
+["ゆ",33,0,"ゆゑぶ","動","由緒ありげだ・趣がある","137"],
+["ゆ",33,0,"ゆゑゆゑし","形","由緒ありげだ・たしなみがある・趣がある","137"],
+["ゆ",33,0,"ゆゑよし","名","いわれ・情趣・教養","137"],
+["よ",33,94,"よ","名","現世・夫婦の仲・時代","105"],
+["よ",33,0,"よし","形","すぐれている・上手だ・身分や教養がある","124"],
+["よ",33,134,"よし","名","由緒・理由・〜こと","135"],
+["よ",33,0,"よしあり","連語","趣がある・わけがある","136"],
+["よ",33,135,"よしなし","連語→形","つまらない・理由や方法がない","136"],
+["よ",33,0,"よしなしごと","名","たわいもないこと・とりとめもないこと","136"],
+["よ",33,0,"よしよしし","形","由緒ありげだ・風情がある","135"],
+["よ",33,263,"よすが","名","身を寄せる所・縁者","241"],
+["よ",33,0,"よすがら","副","一晩中・夜通し","284"],
+["よ",33,0,"よどむ","動","滞る・ためらう","205"],
+["よ",33,302,"よに","副","たいそう・決して","279","※「決して」は打消を伴う用法。"],
+["よ",33,0,"よにあり","連語","この世に生きている","279"],
+// p.34 (35語)
+["よ",34,0,"よにしらず","連語","たとえようがないほどだ","279"],
+["よ",34,0,"よになし","連語","この世にいない・世にたぐいないほどだ","279"],
+["よ",34,0,"よにも","副","きわめて・いかにも","279"],
+["よ",34,0,"よの","連語","世間の・またとない","105"],
+["よ",34,0,"よのなか","名","この世・天皇の御代・男女の仲（夫婦仲）","105"],
+["よ",34,0,"よのなかさわがし","連語","疫病が流行する","105"],
+["よ",34,0,"よばひ","名","求婚","80"],
+["よ",34,58,"よばふ","動","求婚する","80"],
+["よ",34,0,"よひとよ","名","一晩中・夜通し","284"],
+["よ",34,316,"よも","副","まさか","289","※打消推量を伴う用法。"],
+["よ",34,0,"よもすがら","副","一晩中・夜通し","284"],
+["よ",34,0,"よるべ","名","頼みとする所（人）","241"],
+["よ",34,254,"よろこび","名","叙位や昇進などの慶事・お礼","235"],
+["よ",34,0,"よろこびまうし","名","叙位や任官のお礼を申し上げること・叙位や任官のお礼の儀式","235"],
+["よ",34,118,"よろし","形","適当だ・まあまあだ","124"],
+["よ",34,293,"よろづ","名・副","すべて","268"],
+["ら",34,0,"らう","名","苦労・功労・年功・熟練","217"],
+["ら",34,0,"らうあり","連語","熟練している","217"],
+["ら",34,233,"らうがはし","形","混雑している・乱暴だ・騒々しい","219"],
+["ら",34,0,"らうたげなり","形動","いかにもかわいらしい","116"],
+["ら",34,106,"らうたし","形","かわいらしい","116"],
+["ら",34,230,"らうらうじ","形","洗練されている","217"],
+["れ",34,266,"れい","名","いつも","243"],
+["れ",34,0,"れいならず","連語","いつもと違つている","243","※一般古語では「病気である・体調が悪い」も頻出。"],
+["れ",34,0,"れいの","連語","いつもの・いつものように・例によつて","243"],
+["わ",34,0,"わかきどち","連語","若い者同士","323"],
+["わ",34,0,"わがこころと","連語","自分から・自らすすんで","177"],
+["わ",34,286,"わかつ","動","分ける","262"],
+["わ",34,0,"わく","動","区別する・分配する","262"],
+["わ",34,53,"わざと","副","正式（に）・わざわざ","72"],
+["わ",34,0,"わざとがまし","形","わざとらしい・特別に心遣いしたようだ","314"],
+["わ",34,0,"わざとならず","連語","わざとらしくない","73"],
+["わ",34,0,"わたす","動","移す・ずつと〜（する）","154"],
+["わ",34,0,"わたり【渡】","名","来訪・渡し場","154"],
+["わ",34,0,"わたり【辺】","名","あたり","154"],
+// p.35 (34語)
+["わ",35,156,"わたる","動","通る・行く・ある・〜（で）ある・ずつと〜（する）・一面に〜（する）","154"],
+["わ",35,0,"わづらはし","形","面倒だ・重病だ","45"],
+["わ",35,0,"わづらひ","名","苦労・面倒","45","※一般古語では「病気」も頻出。"],
+["わ",35,11,"わづらふ","動","苦しむ・〜（し）かねる","44"],
+["わ",35,0,"わび","名","気落ち・閑寂な趣","41"],
+["わ",35,33,"わびし","形","つらい・つまらない","59"],
+["わ",35,0,"わびしげなり","形動","いかにも苦しそうだ","59"],
+["わ",35,5,"わぶ","動","思い嘆く・落ちぶれる・〜（し）かねる","40"],
+["わ",35,133,"わりなし","形","わけがわからない・堪え難い・むやみに","134"],
+["わ",35,324,"われか","連語","正気を失つた","295"],
+["わ",35,0,"われかのけしき","連語","正気を失つた様子","295"],
+["わ",35,0,"われかのここち","連語","正気を失つた気持ち","295"],
+["わ",35,0,"われかひとか","連語","自分が他人か分からないほどぼんやりしている","295"],
+["わ",35,0,"われと","副","自分で・自分から","177"],
+["わ",35,0,"われにもあらず","連語","我を忘れる","295"],
+["わ",35,119,"わろし","形","よくない・みつともない・へただ","124"],
+["ゐ",35,0,"ゐざる","動","すわつたまま膝で進む・のろのろぐずつく","108"],
+["ゐ",35,0,"ゐやなし","形","無礼だ","221"],
+["ゐ",35,0,"ゐややかなり","形動","礼儀正しい","221"],
+["ゐ",35,95,"ゐる","動","すわる・連れる","108"],
+["を",35,114,"をかし","形","興趣がある・風情がある","121"],
+["を",35,0,"をかしがる","動","興味深く思う・おもしろがる","121"],
+["を",35,0,"をかしげなり","形動","かわいらしい","121"],
+["を",35,271,"をこ","名","愚か","247"],
+["を",35,0,"をこがまし","形","ばからしい","247"],
+["を",35,271,"をこなり","形動","愚かだ","247"],
+["を",35,314,"をさをさ","副","ほとんど","288","※打消を伴つて「ほとんど〜ない」（肯定では「しつかり・十分に」）。"],
+["を",35,0,"をさをさし","形","しつかりしている","288"],
+["を",35,0,"をし","形","惜しい・いとしい","93","※「もつたいない・残念だ・名残惜しい」も頻出。"],
+["を",35,0,"をとこで","名","男文字・漢字","64"],
+["を",35,0,"をとこどち","名","男性同士","323"],
+["を",35,0,"をり","動","いる・〜（て）いる","108"],
+["を",35,0,"をんなで","名","女文字・平がな","64"],
+["を",35,0,"をんなどち","名","女性同士","323"]
+];
+
+// ============================================================================
+// 定数・データ構造化
+// ============================================================================
+const STORAGE_KEY = "kobun_tango_1084_v1";
+
+const GOJUON_ROWS = [
+  { id: "あ", label: "あ行", chars: ["あ","い","う","え","お"] },
+  { id: "か", label: "か行", chars: ["か","き","く","け","こ"] },
+  { id: "さ", label: "さ行", chars: ["さ","し","す","せ","そ"] },
+  { id: "た", label: "た行", chars: ["た","ち","つ","て","と"] },
+  { id: "な", label: "な行", chars: ["な","に","ぬ","ね","の"] },
+  { id: "は", label: "は行", chars: ["は","ひ","ふ","へ","ほ"] },
+  { id: "ま", label: "ま行", chars: ["ま","み","む","め","も"] },
+  { id: "や", label: "や行", chars: ["や","ゆ","よ"] },
+  { id: "ら", label: "ら行", chars: ["ら","り","る","れ","ろ"] },
+  { id: "わ", label: "わ行", chars: ["わ","ゐ","ゑ","を"] }
+];
+
+const CHAR_TO_ROW = {};
+GOJUON_ROWS.forEach(r => r.chars.forEach(c => { CHAR_TO_ROW[c] = r.id; }));
+
+const NUMBER_RANGES = [
+  { id: "1-50", label: "1〜50", min: 1, max: 50 },
+  { id: "51-100", label: "51〜100", min: 51, max: 100 },
+  { id: "101-150", label: "101〜150", min: 101, max: 150 },
+  { id: "151-200", label: "151〜200", min: 151, max: 200 },
+  { id: "201-250", label: "201〜250", min: 201, max: 250 },
+  { id: "251-300", label: "251〜300", min: 251, max: 300 },
+  { id: "301-351", label: "301〜351", min: 301, max: 351 }
+];
+
+const PAGE_GROUPS = [
+  { id: "6-10", label: "p.6〜10", min: 6, max: 10 },
+  { id: "11-15", label: "p.11〜15", min: 11, max: 15 },
+  { id: "16-20", label: "p.16〜20", min: 16, max: 20 },
+  { id: "21-25", label: "p.21〜25", min: 21, max: 25 },
+  { id: "26-30", label: "p.26〜30", min: 26, max: 30 },
+  { id: "31-35", label: "p.31〜35", min: 31, max: 35 }
+];
+
+// ユーザーによる単語修正（端末内に保存）
+const WORD_EDIT_STORAGE_KEY = "kobun_tango_1084_word_edits_v1";
+let WORD_OVERRIDES = {};
+try { WORD_OVERRIDES = JSON.parse(localStorage.getItem(WORD_EDIT_STORAGE_KEY) || "{}") || {}; } catch (e) { WORD_OVERRIDES = {}; }
+
+// 各語の正規化オブジエクト配列
+const WORDS = WORDS_DATA.map((d, idx) => {
+  const rowChar = d[0];
+  const indexPage = d[1];
+  const num = d[2];
+  const word = d[3];
+  const pos = d[4];
+  const meaning = d[5];
+  const bookPage = d[6];
+  const note = d[7] || "";
+  const id = `${indexPage}_${word}_${bookPage}`;
+  const edit = WORD_OVERRIDES[idx] || {};
+  const editedWord = edit.word ?? word;
+  const editedPos = edit.pos ?? pos;
+  const editedMeaning = edit.meaning ?? meaning;
+  const editedNote = edit.note ?? note;
+  const bookPages = String(bookPage).split("・").map(s => s.trim()).filter(Boolean);
+  return {
+    idx, id, rowChar, gojuon: CHAR_TO_ROW[rowChar] || "あ",
+    indexPage, num, word: editedWord, pos: editedPos, meaning: editedMeaning, bookPage, bookPages, note: editedNote
+  };
+});
+
+const WORD_BY_ID = new Map(WORDS.map(w => [w.id, w]));
+
+// 掲載頁ごとの関連語マツプ
+const BOOK_PAGE_MAP = new Map();
+WORDS.forEach(w => {
+  w.bookPages.forEach(p => {
+    if (!BOOK_PAGE_MAP.has(p)) BOOK_PAGE_MAP.set(p, []);
+    BOOK_PAGE_MAP.get(p).push(w);
+  });
+});
+
+// ============================================================================
+// 状態管理 & localStorage
+// ============================================================================
+let records = {}; // { [wordId]: { mastered: bool, weak: bool, correct: num, wrong: num, lastAt: num } }
+
+const state = {
+  view: "home",
+  target: "all", // all | numbered | weak | wrong | note
+  scope: "all",  // all | gojuon | number | page
+  selGojuon: new Set(),
+  selNumberRanges: new Set(),
+  includeSamePage: true,
+  selPageGroups: new Set(),
+  selPages: new Set(),
+  quizMode: "word2mean_4",
+  quizCount: 20,
+
+  // Quiz session
+  quizQueue: [],
+  quizIndex: 0,
+  quizCorrect: 0,
+  quizWrongWords: [],
+  quizStartTime: 0,
+  quizAnswered: false,
+  quizCurrentType: "word2mean_4",
+  quizChoices: [],
+
+  // Flashcard session
+  fcQueue: [],
+  fcIndex: 0,
+  fcFlipped: false,
+
+  // Red sheet list
+  rsMask: "none", // none | meaning | word
+  rsWeakOnly: false,
+  rsNoteOnly: false,
+  rsUseHomeScope: true,
+  rsGojuon: "all",
+  rsSearch: ""
+};
+
+function getRec(id) {
+  if (!records[id]) {
+    records[id] = { mastered: false, weak: false, correct: 0, wrong: 0, lastAt: 0 };
+  }
+  return records[id];
+}
+
+function loadRecords() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        records = parsed;
+      }
+    }
+  } catch (e) {
+    records = {};
+  }
+}
+
+function saveRecords() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  } catch (e) {
+    // ignore quota errors
+  }
+  updateHeaderAndBadges();
+}
+
+// ============================================================================
+// ユーテイリテイ関数
+// ============================================================================
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function normalizeKana(str) {
+  return String(str || "")
+    .normalize("NFKC")
+    .replace(/【[^】]*】/g, "")
+    .replace(/[（(][^）)]*[）)]/g, "")
+    .replace(/[〜～~\-ー・\s　]/g, "")
+    .trim();
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+function getRelatedWords(w, limit = 12) {
+  const seen = new Set([w.id]);
+  const res = [];
+  w.bookPages.forEach(p => {
+    const list = BOOK_PAGE_MAP.get(p) || [];
+    for (const item of list) {
+      if (!seen.has(item.id)) {
+        seen.add(item.id);
+        res.push(item);
+        if (res.length >= limit) return;
+      }
+    }
+  });
+  return res;
+}
+
+// ============================================================================
+// フイルタリング
+// ============================================================================
+function getFilteredWords(ignoreTarget = false) {
+  let list = WORDS;
+
+  // Scope filter
+  if (state.scope === "gojuon" && state.selGojuon.size > 0) {
+    list = list.filter(w => state.selGojuon.has(w.gojuon));
+  } else if (state.scope === "number" && state.selNumberRanges.size > 0) {
+    const ranges = NUMBER_RANGES.filter(r => state.selNumberRanges.has(r.id));
+    const inRange = w => w.num > 0 && ranges.some(r => w.num >= r.min && w.num <= r.max);
+    if (state.includeSamePage) {
+      const targetBookPages = new Set();
+      WORDS.forEach(w => { if (inRange(w)) w.bookPages.forEach(p => targetBookPages.add(p)); });
+      list = list.filter(w => inRange(w) || w.bookPages.some(p => targetBookPages.has(p)));
+    } else {
+      list = list.filter(inRange);
+    }
+  } else if (state.scope === "page" && (state.selPageGroups.size > 0 || state.selPages.size > 0)) {
+    const groups = PAGE_GROUPS.filter(g => state.selPageGroups.has(g.id));
+    list = list.filter(w =>
+      state.selPages.has(w.indexPage) ||
+      groups.some(g => w.indexPage >= g.min && w.indexPage <= g.max)
+    );
+  }
+
+  // Target filter
+  if (!ignoreTarget) {
+    if (state.target === "numbered") {
+      list = list.filter(w => w.num > 0);
+    } else if (state.target === "weak") {
+      list = list.filter(w => {
+        const r = records[w.id];
+        return (r && r.weak) || !(r && r.mastered);
+      });
+    } else if (state.target === "wrong") {
+      list = list.filter(w => {
+        const r = records[w.id];
+        return r && r.wrong > 0;
+      });
+    } else if (state.target === "note") {
+      list = list.filter(w => Boolean(w.note));
+    }
+  }
+
+  return list;
+}
+
+function getScopeSummaryText() {
+  if (state.scope === "gojuon" && state.selGojuon.size > 0) {
+    return "五十音: " + Array.from(state.selGojuon).map(id => id + "行").join("・");
+  }
+  if (state.scope === "number" && state.selNumberRanges.size > 0) {
+    return "見出し番号: " + Array.from(state.selNumberRanges).join(", ");
+  }
+  if (state.scope === "page" && (state.selPageGroups.size > 0 || state.selPages.size > 0)) {
+    const parts = [];
+    state.selPageGroups.forEach(g => parts.push("p." + g));
+    if (state.selPages.size > 0) parts.push("個別" + state.selPages.size + "頁");
+    return "索引: " + parts.join("・");
+  }
+  return `すべて（全${WORDS.length.toLocaleString()}語）`;
+}
+
+// ============================================================================
+// UI初期化・ヘツダー更新
+// ============================================================================
+function updateHeaderAndBadges() {
+  const total = WORDS.length;
+  let mastered = 0, weak = 0, wrong = 0, numbered = 0, noted = 0;
+
+  WORDS.forEach(w => {
+    if (w.num > 0) numbered++;
+    if (w.note) noted++;
+    const r = records[w.id];
+    if (r) {
+      if (r.mastered) mastered++;
+      if (r.weak) weak++;
+      if (r.wrong > 0) wrong++;
+    }
+  });
+
+  const weakOrUnmastered = WORDS.filter(w => {
+    const r = records[w.id];
+    return (r && r.weak) || !(r && r.mastered);
+  }).length;
+
+  document.getElementById("hdr-total").textContent = total.toLocaleString();
+  document.getElementById("hdr-mastered").textContent = mastered.toLocaleString();
+  document.getElementById("hdr-weak").textContent = weak.toLocaleString();
+  document.getElementById("hdr-subtitle").textContent = `索引 p.6〜p.35 全${total.toLocaleString()}語収録`;
+  document.getElementById("scope-all-desc").textContent = `索引 p.6〜p.35 の全${total.toLocaleString()}語が対象です。特定の行・見出し番号・ページで絞りたい場合は上のタブを選択してください。`;
+
+  document.getElementById("badge-all").textContent = total.toLocaleString();
+  document.getElementById("badge-numbered").textContent = numbered.toLocaleString();
+  document.getElementById("badge-weak").textContent = weakOrUnmastered.toLocaleString();
+  document.getElementById("badge-wrong").textContent = wrong.toLocaleString();
+  document.getElementById("badge-note").textContent = noted.toLocaleString();
+
+  const matched = getFilteredWords();
+  document.getElementById("matched-count").innerHTML = `${matched.length.toLocaleString()}<span>語</span>`;
+  document.getElementById("scope-summary-text").textContent = getScopeSummaryText();
+}
+
+function initScopeControls() {
+  // Gojuon chips
+  const gojEl = document.getElementById("gojuon-chips");
+  GOJUON_ROWS.forEach(r => {
+    const count = WORDS.filter(w => w.gojuon === r.id).length;
+    const btn = document.createElement("button");
+    btn.className = "chip";
+    btn.dataset.gojuon = r.id;
+    btn.innerHTML = `${r.label} <span class="badge">${count}</span>`;
+    btn.addEventListener("click", () => {
+      if (state.selGojuon.has(r.id)) state.selGojuon.delete(r.id);
+      else state.selGojuon.add(r.id);
+      btn.classList.toggle("selected");
+      updateHeaderAndBadges();
+    });
+    gojEl.appendChild(btn);
+  });
+
+  // Number range chips
+  const numEl = document.getElementById("number-range-chips");
+  NUMBER_RANGES.forEach(rg => {
+    const btn = document.createElement("button");
+    btn.className = "chip";
+    btn.dataset.range = rg.id;
+    btn.textContent = rg.label;
+    btn.addEventListener("click", () => {
+      if (state.selNumberRanges.has(rg.id)) state.selNumberRanges.delete(rg.id);
+      else state.selNumberRanges.add(rg.id);
+      btn.classList.toggle("selected");
+      updateHeaderAndBadges();
+    });
+    numEl.appendChild(btn);
+  });
+
+  document.getElementById("chk-include-same-page").addEventListener("change", e => {
+    state.includeSamePage = e.target.checked;
+    updateHeaderAndBadges();
+  });
+
+  // Page group chips
+  const pgEl = document.getElementById("page-group-chips");
+  PAGE_GROUPS.forEach(g => {
+    const count = WORDS.filter(w => w.indexPage >= g.min && w.indexPage <= g.max).length;
+    const btn = document.createElement("button");
+    btn.className = "chip";
+    btn.dataset.pgroup = g.id;
+    btn.innerHTML = `${g.label} <span class="badge">${count}</span>`;
+    btn.addEventListener("click", () => {
+      if (state.selPageGroups.has(g.id)) state.selPageGroups.delete(g.id);
+      else state.selPageGroups.add(g.id);
+      btn.classList.toggle("selected");
+      updateHeaderAndBadges();
+    });
+    pgEl.appendChild(btn);
+  });
+
+  // Single page chips (p.6〜p.35)
+  const spEl = document.getElementById("page-single-chips");
+  for (let p = 6; p <= 35; p++) {
+    const btn = document.createElement("button");
+    btn.className = "chip";
+    btn.style.justifyContent = "center";
+    btn.style.padding = "6px 8px";
+    btn.dataset.page = String(p);
+    btn.textContent = `p.${p}`;
+    btn.addEventListener("click", () => {
+      if (state.selPages.has(p)) state.selPages.delete(p);
+      else state.selPages.add(p);
+      btn.classList.toggle("selected");
+      updateHeaderAndBadges();
+    });
+    spEl.appendChild(btn);
+  }
+
+  // Red sheet gojuon filter
+  const rsRowEl = document.getElementById("rs-row-filter");
+  const allBtn = document.createElement("button");
+  allBtn.className = "chip selected";
+  allBtn.style.minHeight = "36px";
+  allBtn.style.padding = "4px 12px";
+  allBtn.textContent = "すべて";
+  allBtn.dataset.rsRow = "all";
+  rsRowEl.appendChild(allBtn);
+
+  GOJUON_ROWS.forEach(r => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.style.minHeight = "36px";
+    b.style.padding = "4px 12px";
+    b.textContent = r.label;
+    b.dataset.rsRow = r.id;
+    rsRowEl.appendChild(b);
+  });
+
+  rsRowEl.addEventListener("click", e => {
+    const btn = e.target.closest("button[data-rs-row]");
+    if (!btn) return;
+    state.rsGojuon = btn.dataset.rsRow;
+    rsRowEl.querySelectorAll("button").forEach(b => b.classList.toggle("selected", b === btn));
+    renderRedSheet();
+  });
+}
+
+// ============================================================================
+// ナビゲーシヨン
+// ============================================================================
+function switchView(viewName) {
+  state.view = viewName;
+  document.querySelectorAll(".view-section").forEach(sec => {
+    sec.classList.toggle("active", sec.id === `view-${viewName}`);
+  });
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.nav === viewName);
+  });
+  window.scrollTo({ top: 0, behavior: "auto" });
+
+  if (viewName === "stats") renderStats();
+  if (viewName === "redsheet") renderRedSheet();
+  if (viewName === "flashcard" && state.fcQueue.length === 0) startFlashcards();
+  if (viewName === "quiz" && state.quizQueue.length === 0) startQuiz();
+}
+
+// ============================================================================
+// クイズ機能
+// ============================================================================
+function buildMetaTagsHtml(w) {
+  const tags = [];
+  if (w.num > 0) tags.push(`<span class="tag tag-num">#${w.num}</span>`);
+  tags.push(`<span class="tag tag-pos">${escapeHtml(w.pos)}</span>`);
+  tags.push(`<span class="tag tag-page">掲載p.${escapeHtml(w.bookPage)}</span>`);
+  tags.push(`<span class="tag tag-page">索引p.${w.indexPage}</span>`);
+  if (w.note) tags.push(`<span class="tag tag-note">※注記あり</span>`);
+  if (records[w.id]?.mastered) tags.push(`<span class="tag tag-mastered">習得済</span>`);
+  return tags.join("");
+}
+
+function startQuiz(customList = null) {
+  const pool = customList || getFilteredWords();
+  if (pool.length === 0) {
+    showToast("条件に一致する語がありません");
+    return;
+  }
+  const shuffled = shuffle(pool);
+  const count = (!customList && state.quizCount > 0) ? Math.min(state.quizCount, shuffled.length) : shuffled.length;
+
+  state.quizQueue = shuffled.slice(0, count);
+  state.quizIndex = 0;
+  state.quizCorrect = 0;
+  state.quizWrongWords = [];
+  state.quizStartTime = Date.now();
+  state.quizAnswered = false;
+
+  document.getElementById("quiz-active-area").style.display = "block";
+  document.getElementById("quiz-result-area").style.display = "none";
+
+  switchView("quiz");
+  renderQuizQuestion();
+}
+
+function generateChoices(correctWord, isMeanToWord) {
+  const candidates = [];
+  const usedValues = new Set([isMeanToWord ? correctWord.word : correctWord.meaning]);
+
+  // 1. 同じ掲載頁の関連語（紛らわしいペアを優先）
+  const samePage = shuffle(getRelatedWords(correctWord, 20));
+  for (const w of samePage) {
+    const val = isMeanToWord ? w.word : w.meaning;
+    if (!usedValues.has(val)) {
+      usedValues.add(val);
+      candidates.push(w);
+      if (candidates.length >= 3) break;
+    }
+  }
+
+  // 2. 同じ行・同じ品詞
+  if (candidates.length < 3) {
+    const sameRowPos = shuffle(WORDS.filter(w =>
+      w.id !== correctWord.id && w.gojuon === correctWord.gojuon && w.pos === correctWord.pos
+    ));
+    for (const w of sameRowPos) {
+      const val = isMeanToWord ? w.word : w.meaning;
+      if (!usedValues.has(val)) {
+        usedValues.add(val);
+        candidates.push(w);
+        if (candidates.length >= 3) break;
+      }
+    }
+  }
+
+  // 3. 全体から補充
+  if (candidates.length < 3) {
+    const anyWords = shuffle(WORDS);
+    for (const w of anyWords) {
+      if (w.id === correctWord.id) continue;
+      const val = isMeanToWord ? w.word : w.meaning;
+      if (!usedValues.has(val)) {
+        usedValues.add(val);
+        candidates.push(w);
+        if (candidates.length >= 3) break;
+      }
+    }
+  }
+
+  return shuffle([correctWord, ...candidates.slice(0, 3)]);
+}
+
+function renderQuizQuestion() {
+  const w = state.quizQueue[state.quizIndex];
+  if (!w) return showQuizResult();
+
+  state.quizAnswered = false;
+  const total = state.quizQueue.length;
+  document.getElementById("quiz-counter").textContent = `${state.quizIndex + 1} / ${total}`;
+  document.getElementById("quiz-progress-fill").style.width = `${(state.quizIndex / total) * 100}%`;
+  document.getElementById("quiz-meta-tags").innerHTML = buildMetaTagsHtml(w);
+  document.getElementById("btn-quiz-star").classList.toggle("active", Boolean(records[w.id]?.weak));
+
+  const modePool = ["word2mean_4", "mean2word_4", "word2mean_input", "mean2word_input"];
+  const type = state.quizMode === "mixed"
+    ? modePool[Math.floor(Math.random() * modePool.length)]
+    : state.quizMode;
+  state.quizCurrentType = type;
+
+  const promptBox = document.getElementById("quiz-prompt-box");
+  const interArea = document.getElementById("quiz-interaction-area");
+  const fbArea = document.getElementById("quiz-feedback-area");
+  fbArea.style.display = "none";
+  fbArea.innerHTML = "";
+
+  if (type === "word2mean_4" || type === "mean2word_4") {
+    const isM2W = type === "mean2word_4";
+    promptBox.innerHTML = isM2W
+      ? `<div style="font-size:12px; color:var(--ink-muted); font-weight:700;">この意味に当たる古語を選んでください</div>
+         <div class="quiz-prompt-meaning">${escapeHtml(w.meaning)}</div>`
+      : `<div style="font-size:12px; color:var(--ink-muted); font-weight:700;">この古語の現代語訳を選んでください</div>
+         <div class="quiz-prompt-word">${escapeHtml(w.word)}</div>`;
+
+    const choices = generateChoices(w, isM2W);
+    state.quizChoices = choices;
+    interArea.innerHTML = `<div class="choice-list">${choices.map((c, i) => `
+      <button class="choice-btn" data-idx="${i}">
+        <span class="choice-key">${i + 1}</span>
+        <span>${escapeHtml(isM2W ? c.word : c.meaning)}</span>
+      </button>
+    `).join("")}</div>`;
+
+    interArea.querySelectorAll(".choice-btn").forEach(btn => {
+      btn.addEventListener("click", () => handleChoiceAnswer(Number(btn.dataset.idx)));
+    });
+  } else if (type === "word2mean_input") {
+    promptBox.innerHTML = `
+      <div style="font-size:12px; color:var(--ink-muted); font-weight:700;">現代語訳を思い浮かべて記述し、自己採点してください</div>
+      <div class="quiz-prompt-word">${escapeHtml(w.word)}</div>`;
+    interArea.innerHTML = `
+      <input type="text" id="quiz-text-input" class="input-box" placeholder="現代語訳を入力（空欄のまま確認も可）" autocomplete="off" />
+      <button class="btn btn-primary" style="width:100%;" id="btn-show-selfgrade">答えを見る</button>`;
+    document.getElementById("btn-show-selfgrade").addEventListener("click", showSelfGradePanel);
+    document.getElementById("quiz-text-input").addEventListener("keydown", e => {
+      if (e.key === "Enter") showSelfGradePanel();
+    });
+  } else {
+    // mean2word_input
+    promptBox.innerHTML = `
+      <div style="font-size:12px; color:var(--ink-muted); font-weight:700;">当てはまる古語をひらがなで入力してください</div>
+      <div class="quiz-prompt-meaning">${escapeHtml(w.meaning)}</div>`;
+    interArea.innerHTML = `
+      <input type="text" id="quiz-text-input" class="input-box" placeholder="古語を入力（例: あはれなり）" autocomplete="off" />
+      <button class="btn btn-primary" style="width:100%;" id="btn-check-kana">判定する</button>`;
+    const inp = document.getElementById("quiz-text-input");
+    document.getElementById("btn-check-kana").addEventListener("click", () => handleKanaCheck(inp.value));
+    inp.addEventListener("keydown", e => {
+      if (e.key === "Enter") handleKanaCheck(inp.value);
+    });
+  }
+}
+
+function recordAnswer(w, isCorrect) {
+  const r = getRec(w.id);
+  r.lastAt = Date.now();
+  if (isCorrect) {
+    r.correct++;
+    r.mastered = true;
+    state.quizCorrect++;
+  } else {
+    r.wrong++;
+    r.weak = true;
+    state.quizWrongWords.push(w);
+  }
+  saveRecords();
+}
+
+function handleChoiceAnswer(idx) {
+  if (state.quizAnswered) return;
+  state.quizAnswered = true;
+  const w = state.quizQueue[state.quizIndex];
+  const chosen = state.quizChoices[idx];
+  const isCorrect = chosen.id === w.id;
+
+  document.querySelectorAll("#quiz-interaction-area .choice-btn").forEach((btn, i) => {
+    btn.disabled = true;
+    const c = state.quizChoices[i];
+    if (c.id === w.id) btn.classList.add("correct");
+    else if (i === idx && !isCorrect) btn.classList.add("wrong");
+  });
+
+  recordAnswer(w, isCorrect);
+  renderFeedback(w, isCorrect, isCorrect ? "○ 正解！" : "× 不正解");
+}
+
+function showSelfGradePanel() {
+  if (state.quizAnswered) return;
+  const w = state.quizQueue[state.quizIndex];
+  const fbArea = document.getElementById("quiz-feedback-area");
+  const interArea = document.getElementById("quiz-interaction-area");
+  const userAns = (document.getElementById("quiz-text-input")?.value || "").trim();
+  interArea.innerHTML = "";
+
+  const noteHtml = w.note ? `<div class="note-callout">${escapeHtml(w.note)}</div>` : "";
+  fbArea.style.display = "block";
+  fbArea.innerHTML = `
+    <div class="feedback-panel">
+      ${userAns ? `<div style="font-size:12px; color:var(--ink-muted); margin-bottom:6px;">あなたの回答: <strong>${escapeHtml(userAns)}</strong></div>` : ""}
+      <div style="font-size:18px; font-weight:800; color:var(--indigo); margin-bottom:4px;">${escapeHtml(w.meaning)}</div>
+      <div style="font-size:12px; color:var(--ink-muted); margin-bottom:10px;">
+        <span style="font-family:var(--font-serif); font-size:14px; font-weight:700; color:var(--ink);">${escapeHtml(w.word)}</span>
+        ［${escapeHtml(w.pos)}］ 掲載p.${escapeHtml(w.bookPage)} / 索引p.${w.indexPage}
+      </div>
+      ${noteHtml}
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
+        <button class="btn btn-jade" id="btn-sg-ok">○ 正解（覚えた）</button>
+        <button class="btn btn-vermilion" id="btn-sg-ng">× 不正解（要復習）</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-sg-ok").addEventListener("click", () => {
+    if (state.quizAnswered) return;
+    state.quizAnswered = true;
+    recordAnswer(w, true);
+    nextQuizQuestion();
+  });
+  document.getElementById("btn-sg-ng").addEventListener("click", () => {
+    if (state.quizAnswered) return;
+    state.quizAnswered = true;
+    recordAnswer(w, false);
+    nextQuizQuestion();
+  });
+}
+
+function handleKanaCheck(rawInput) {
+  if (state.quizAnswered) return;
+  state.quizAnswered = true;
+  const w = state.quizQueue[state.quizIndex];
+  const userNorm = normalizeKana(rawInput);
+  const ansNorm = normalizeKana(w.word);
+  const isCorrect = userNorm.length > 0 && userNorm === ansNorm;
+
+  document.getElementById("quiz-interaction-area").innerHTML = "";
+  recordAnswer(w, isCorrect);
+  renderFeedback(
+    w,
+    isCorrect,
+    isCorrect ? "○ 正解！" : `× 不正解（入力: ${rawInput || "未入力"}）`,
+    !isCorrect
+  );
+}
+
+function renderFeedback(w, isCorrect, title, allowOverride = false) {
+  const fbArea = document.getElementById("quiz-feedback-area");
+  const related = getRelatedWords(w, 12);
+  const noteHtml = w.note ? `<div class="note-callout">${escapeHtml(w.note)}</div>` : "";
+  const relHtml = related.length > 0 ? `
+    <div class="related-box">
+      <div style="font-size:12px; font-weight:700; color:var(--indigo); margin-bottom:4px;">同じ掲載頁の関連語（最大12語）</div>
+      ${related.map(rw => `
+        <div class="related-item">
+          <span style="font-family:var(--font-serif); font-weight:700;">${escapeHtml(rw.word)}</span>
+          <span style="color:var(--ink-muted); text-align:right;">${escapeHtml(rw.meaning)}</span>
+        </div>
+      `).join("")}
+    </div>` : "";
+
+  fbArea.style.display = "block";
+  fbArea.innerHTML = `
+    <div class="feedback-panel ${isCorrect ? "is-correct" : "is-wrong"}">
+      <div style="font-size:16px; font-weight:800; margin-bottom:8px;">${escapeHtml(title)}</div>
+      <div style="font-size:14px; margin-bottom:4px;">
+        <strong style="font-family:var(--font-serif); font-size:19px;">${escapeHtml(w.word)}</strong>
+        <span class="tag tag-pos">${escapeHtml(w.pos)}</span>
+        <span class="tag tag-page">掲載p.${escapeHtml(w.bookPage)}</span>
+        <span class="tag tag-page">索引p.${w.indexPage}</span>
+      </div>
+      <div style="font-size:16px; font-weight:700; color:var(--ink);">${escapeHtml(w.meaning)}</div>
+      ${noteHtml}
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+        <button class="btn btn-primary" style="flex:1;" id="btn-quiz-next">次の問題へ →</button>
+        ${allowOverride ? `<button class="btn btn-sm" id="btn-override-ok">○ 正解に修正</button>` : ""}
+      </div>
+      ${relHtml}
+    </div>`;
+
+  document.getElementById("btn-quiz-next").addEventListener("click", nextQuizQuestion);
+  if (allowOverride) {
+    document.getElementById("btn-override-ok").addEventListener("click", () => {
+      const r = getRec(w.id);
+      if (r.wrong > 0) r.wrong--;
+      r.correct++;
+      r.mastered = true;
+      state.quizCorrect++;
+      state.quizWrongWords = state.quizWrongWords.filter(x => x.id !== w.id);
+      saveRecords();
+      showToast("正解として記録しました");
+      nextQuizQuestion();
+    });
+  }
+}
+
+function nextQuizQuestion() {
+  state.quizIndex++;
+  if (state.quizIndex >= state.quizQueue.length) {
+    showQuizResult();
+  } else {
+    renderQuizQuestion();
+  }
+}
+
+function showQuizResult() {
+  document.getElementById("quiz-active-area").style.display = "none";
+  document.getElementById("quiz-result-area").style.display = "block";
+
+  const total = state.quizQueue.length;
+  const rate = total > 0 ? Math.round((state.quizCorrect / total) * 100) : 0;
+  const sec = Math.max(1, Math.round((Date.now() - state.quizStartTime) / 1000));
+
+  document.getElementById("res-score-rate").textContent = `${rate}%`;
+  document.getElementById("res-score-detail").textContent = `${state.quizCorrect} / ${total} 問正解（所要時間 ${sec}秒）`;
+
+  const retryBtn = document.getElementById("btn-retry-wrong");
+  const wrongCard = document.getElementById("res-wrong-card");
+  const wrongList = document.getElementById("res-wrong-list");
+
+  if (state.quizWrongWords.length > 0) {
+    retryBtn.style.display = "inline-flex";
+    wrongCard.style.display = "block";
+    wrongList.innerHTML = state.quizWrongWords.map(w => `
+      <div class="word-row" style="grid-template-columns:1fr;">
+        <div class="word-row-main">
+          <div class="word-row-head">
+            <span class="word-head-text">${escapeHtml(w.word)}</span>
+            ${buildMetaTagsHtml(w)}
+          </div>
+          <div class="word-meaning-text">${escapeHtml(w.meaning)}</div>
+          ${w.note ? `<div class="word-note-mini">${escapeHtml(w.note)}</div>` : ""}
+        </div>
+      </div>
+    `).join("");
+  } else {
+    retryBtn.style.display = "none";
+    wrongCard.style.display = "none";
+  }
+}
+
+// ============================================================================
+// 単語カード機能
+// ============================================================================
+function startFlashcards(customList = null) {
+  const pool = customList || getFilteredWords();
+  if (pool.length === 0) {
+    showToast("条件に一致する語がありません");
+    return;
+  }
+  state.fcQueue = pool.slice();
+  state.fcIndex = 0;
+  state.fcFlipped = false;
+  switchView("flashcard");
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const w = state.fcQueue[state.fcIndex];
+  if (!w) return;
+  document.getElementById("fc-counter").textContent = `${state.fcIndex + 1} / ${state.fcQueue.length}`;
+  document.getElementById("fc-tags").innerHTML = buildMetaTagsHtml(w);
+  document.getElementById("btn-fc-star").classList.toggle("active", Boolean(records[w.id]?.weak));
+
+  const body = document.getElementById("fc-body");
+  const hint = document.getElementById("fc-flip-hint");
+
+  if (!state.fcFlipped) {
+    body.innerHTML = `<div class="fc-front-word">${escapeHtml(w.word)}</div>`;
+    hint.textContent = "タツプまたは [Space] で裏面（現代語訳）を表示";
+  } else {
+    const related = getRelatedWords(w, 6);
+    const noteHtml = w.note ? `<div class="note-callout">${escapeHtml(w.note)}</div>` : "";
+    const relHtml = related.length > 0 ? `
+      <div class="related-box">
+        <div style="font-size:11px; font-weight:700; color:var(--indigo); margin-bottom:4px;">同じ掲載頁の関連語</div>
+        ${related.map(rw => `
+          <div class="related-item">
+            <span style="font-family:var(--font-serif); font-weight:700;">${escapeHtml(rw.word)}</span>
+            <span style="color:var(--ink-muted); text-align:right;">${escapeHtml(rw.meaning)}</span>
+          </div>
+        `).join("")}
+      </div>` : "";
+
+    body.innerHTML = `
+      <div style="font-family:var(--font-serif); font-size:20px; font-weight:700; text-align:center; color:var(--ink-muted);">${escapeHtml(w.word)}</div>
+      <div class="fc-back-meaning">${escapeHtml(w.meaning)}</div>
+      ${noteHtml}
+      ${relHtml}`;
+    hint.textContent = "タツプまたは [Space] で表面に戻る";
+  }
+}
+
+function markFlashcard(know) {
+  const w = state.fcQueue[state.fcIndex];
+  if (!w) return;
+  const r = getRec(w.id);
+  r.lastAt = Date.now();
+  if (know) {
+    r.mastered = true;
+    r.weak = false;
+    showToast("○ 覚えた（習得済）");
+  } else {
+    r.mastered = false;
+    r.weak = true;
+    showToast("× まだ（要復習・★マーク）");
+  }
+  saveRecords();
+  if (state.fcIndex < state.fcQueue.length - 1) {
+    state.fcIndex++;
+  }
+  state.fcFlipped = false;
+  renderFlashcard();
+}
+
+// ============================================================================
+// 赤シート一覧機能
+// ============================================================================
+function renderRedSheet() {
+  let list = state.rsUseHomeScope ? getFilteredWords(false) : WORDS.slice();
+
+  if (state.rsGojuon !== "all") {
+    list = list.filter(w => w.gojuon === state.rsGojuon);
+  }
+  if (state.rsWeakOnly) {
+    list = list.filter(w => Boolean(records[w.id]?.weak));
+  }
+  if (state.rsNoteOnly) {
+    list = list.filter(w => Boolean(w.note));
+  }
+  const q = state.rsSearch.trim().toLowerCase();
+  if (q) {
+    list = list.filter(w =>
+      w.word.toLowerCase().includes(q) ||
+      w.meaning.toLowerCase().includes(q) ||
+      String(w.num).includes(q) ||
+      w.bookPage.includes(q) ||
+      (w.note && w.note.toLowerCase().includes(q))
+    );
+  }
+
+  document.getElementById("rs-count-label").textContent =
+    `表示中: ${list.length.toLocaleString()}語（隠した箇所をタツプすると個別チラ見できます）`;
+
+  const container = document.getElementById("rs-list-container");
+  container.innerHTML = "";
+  const frag = document.createDocumentFragment();
+
+  list.forEach(w => {
+    const row = document.createElement("div");
+    row.className = "word-row";
+    const isWeak = Boolean(records[w.id]?.weak);
+    const wordMask = state.rsMask === "word" ? "mask-active" : "";
+    const meanMask = state.rsMask === "meaning" ? "mask-active" : "";
+
+    row.innerHTML = `
+      <div class="word-row-main">
+        <div class="word-row-head">
+          <span class="word-head-text ${wordMask}">${escapeHtml(w.word)}</span>
+          ${buildMetaTagsHtml(w)}
+        </div>
+        <div class="word-meaning-text"><span class="${meanMask}">${escapeHtml(w.meaning)}</span></div>
+        ${w.note ? `<div class="word-note-mini">${escapeHtml(w.note)}</div>` : ""}
+      </div>
+      <button class="star-btn ${isWeak ? "active" : ""}" data-star-id="${escapeHtml(w.id)}" title="苦手マーク">★</button>
+    `;
+
+    row.querySelectorAll(".mask-active").forEach(el => {
+      el.addEventListener("click", () => el.classList.toggle("peek"));
+    });
+
+    row.querySelector(".star-btn").addEventListener("click", e => {
+      const btn = e.currentTarget;
+      const r = getRec(w.id);
+      r.weak = !r.weak;
+      btn.classList.toggle("active", r.weak);
+      saveRecords();
+    });
+
+    frag.appendChild(row);
+  });
+
+  container.appendChild(frag);
+}
+
+// ============================================================================
+// 学習記録・バツクアツプ機能
+// ============================================================================
+function renderStats() {
+  const total = WORDS.length;
+  let mastered = 0, totalCorrect = 0, totalWrong = 0;
+
+  WORDS.forEach(w => {
+    const r = records[w.id];
+    if (r) {
+      if (r.mastered) mastered++;
+      totalCorrect += (r.correct || 0);
+      totalWrong += (r.wrong || 0);
+    }
+  });
+
+  const totalAns = totalCorrect + totalWrong;
+  const acc = totalAns > 0 ? Math.round((totalCorrect / totalAns) * 100) : 0;
+
+  document.getElementById("st-mastered").textContent = `${mastered.toLocaleString()} / ${total.toLocaleString()}`;
+  document.getElementById("st-accuracy").textContent = `${acc}%`;
+  document.getElementById("st-total-ans").textContent = `${totalAns.toLocaleString()}回`;
+
+  // Gojuon bars
+  const barsEl = document.getElementById("st-gojuon-bars");
+  barsEl.innerHTML = GOJUON_ROWS.map(row => {
+    const list = WORDS.filter(w => w.gojuon === row.id);
+    const done = list.filter(w => records[w.id]?.mastered).length;
+    const pct = list.length > 0 ? Math.round((done / list.length) * 100) : 0;
+    return `
+      <div class="row-progress-item">
+        <span>${row.label}</span>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%; background:var(--jade);"></div></div>
+        <span style="text-align:right; color:var(--ink-muted);">${done}/${list.length} (${pct}%)</span>
+      </div>`;
+  }).join("");
+
+  // Weak ranking top 20
+  const ranked = WORDS
+    .map(w => ({ w, r: records[w.id] }))
+    .filter(x => x.r && (x.r.wrong > 0 || x.r.weak))
+    .sort((a, b) => (b.r.wrong - a.r.wrong) || ((b.r.weak ? 1 : 0) - (a.r.weak ? 1 : 0)))
+    .slice(0, 20);
+
+  const rankEl = document.getElementById("st-weak-ranking");
+  if (ranked.length === 0) {
+    rankEl.innerHTML = `<p style="margin:0; font-size:13px; color:var(--ink-muted);">まだ苦手マークや間違いのある語はありません。</p>`;
+  } else {
+    rankEl.innerHTML = ranked.map(({ w, r }, i) => `
+      <div class="related-item">
+        <div>
+          <span style="font-size:12px; color:var(--ink-light); margin-right:6px;">${i + 1}.</span>
+          <strong style="font-family:var(--font-serif);">${escapeHtml(w.word)}</strong>
+          <span style="font-size:12px; color:var(--ink-muted); margin-left:6px;">${escapeHtml(w.meaning)}</span>
+        </div>
+        <span class="tag" style="background:var(--vermilion-soft); color:var(--vermilion); white-space:nowrap;">
+          ${r.weak ? "★ " : ""}誤${r.wrong || 0}回
+        </span>
+      </div>`).join("");
+  }
+}
+
+function getBackupJson() {
+  return JSON.stringify({
+    version: 1,
+    totalWords: WORDS.length,
+    exportedAt: new Date().toISOString(),
+    records
+  }, null, 2);
+}
+
+// ============================================================================
+// 単語編集
+// ============================================================================
+function renderWordEditor() {
+  const q = (document.getElementById("word-edit-search")?.value || "").trim().toLowerCase();
+  const results = q ? WORDS.filter(w => [w.word, w.pos, w.meaning, w.note].some(v => String(v || "").toLowerCase().includes(q))) : [];
+  const shown = results.slice(0, 40);
+  document.getElementById("word-edit-count").textContent = q ? `${results.length}語が見つかりました（最大40語を表示）` : "検索語を入力してください。";
+  document.getElementById("word-edit-results").innerHTML = shown.map(w => `
+    <div class="card word-edit-card" data-word-idx="${w.idx}" style="padding:14px;margin-bottom:12px;">
+      <div style="font-size:12px;color:var(--ink-muted);margin-bottom:8px;">索引 p.${w.indexPage} ／ 掲載 p.${escapeHtml(w.bookPage)} ／ ${w.num ? `番号 ${w.num}` : "番号なし"}</div>
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">古語</label>
+      <input class="input-box" data-field="word" value="${escapeHtml(w.word)}" style="margin-bottom:8px;" />
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">品詞</label>
+      <input class="input-box" data-field="pos" value="${escapeHtml(w.pos)}" style="margin-bottom:8px;" />
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">意味</label>
+      <textarea class="input-box" data-field="meaning" rows="2" style="margin-bottom:8px;">${escapeHtml(w.meaning)}</textarea>
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">注記</label>
+      <textarea class="input-box" data-field="note" rows="2" style="margin-bottom:10px;">${escapeHtml(w.note)}</textarea>
+      <button class="btn btn-primary btn-save-word-edit" style="width:100%;">この単語を保存</button>
+    </div>`).join("");
+}
+
+function saveWordEdit(card) {
+  const idx = Number(card.dataset.wordIdx);
+  const w = WORDS.find(item => item.idx === idx);
+  if (!w) return;
+  const value = field => card.querySelector(`[data-field="${field}"]`).value.trim();
+  const updated = { word: value("word"), pos: value("pos"), meaning: value("meaning"), note: value("note") };
+  if (!updated.word || !updated.meaning) { showToast("古語と意味は空欄にできません"); return; }
+  WORD_OVERRIDES[idx] = updated;
+  try { localStorage.setItem(WORD_EDIT_STORAGE_KEY, JSON.stringify(WORD_OVERRIDES)); }
+  catch (e) { showToast("保存できませんでした。ブラウザの保存容量を確認してください"); return; }
+  w.word = updated.word; w.pos = updated.pos; w.meaning = updated.meaning; w.note = updated.note;
+  showToast("単語を保存しました");
+  renderWordEditor();
+  updateHeaderAndBadges();
+}
+
+// ============================================================================
+// イベント登録
+// ============================================================================
+function bindEvents() {
+  // Bottom nav
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchView(btn.dataset.nav));
+  });
+
+  document.getElementById("btn-open-editor").addEventListener("click", () => {
+    document.getElementById("word-edit-search").value = "";
+    renderWordEditor();
+    switchView("editor");
+  });
+  document.getElementById("btn-editor-back").addEventListener("click", () => switchView("home"));
+  document.getElementById("word-edit-search").addEventListener("input", renderWordEditor);
+  document.getElementById("word-edit-results").addEventListener("click", e => {
+    const btn = e.target.closest(".btn-save-word-edit");
+    if (btn) saveWordEdit(btn.closest(".word-edit-card"));
+  });
+
+  // Launch buttons
+  document.getElementById("btn-start-quiz").addEventListener("click", () => startQuiz());
+  document.getElementById("btn-start-flashcard").addEventListener("click", () => startFlashcards());
+  document.getElementById("btn-start-redsheet").addEventListener("click", () => {
+    state.rsUseHomeScope = true;
+    document.getElementById("btn-rs-scope-toggle").classList.add("btn-primary");
+    document.getElementById("btn-rs-scope-toggle").textContent = "ホームの絞り込み適用中";
+    switchView("redsheet");
+  });
+
+  // Target chips
+  document.getElementById("target-filter-group").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-target]");
+    if (!btn) return;
+    state.target = btn.dataset.target;
+    document.querySelectorAll("#target-filter-group .chip").forEach(c => c.classList.toggle("selected", c === btn));
+    updateHeaderAndBadges();
+  });
+
+  // Scope tabs
+  document.getElementById("scope-tabs").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-scope]");
+    if (!btn) return;
+    state.scope = btn.dataset.scope;
+    document.querySelectorAll("#scope-tabs .sub-tab").forEach(t => t.classList.toggle("active", t === btn));
+    ["all", "gojuon", "number", "page"].forEach(s => {
+      document.getElementById(`scope-panel-${s}`).style.display = s === state.scope ? "block" : "none";
+    });
+    updateHeaderAndBadges();
+  });
+
+  // Reset scope
+  document.getElementById("btn-reset-scope").addEventListener("click", () => {
+    state.scope = "all";
+    state.selGojuon.clear();
+    state.selNumberRanges.clear();
+    state.selPageGroups.clear();
+    state.selPages.clear();
+    document.querySelectorAll("#scope-tabs .sub-tab").forEach(t => t.classList.toggle("active", t.dataset.scope === "all"));
+    ["all", "gojuon", "number", "page"].forEach(s => {
+      document.getElementById(`scope-panel-${s}`).style.display = s === "all" ? "block" : "none";
+    });
+    document.querySelectorAll("#gojuon-chips .chip, #number-range-chips .chip, #page-group-chips .chip, #page-single-chips .chip")
+      .forEach(c => c.classList.remove("selected"));
+    updateHeaderAndBadges();
+    showToast("範囲選択をリセツトしました");
+  });
+
+  // Quiz mode & count
+  document.getElementById("quiz-mode-group").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-mode]");
+    if (!btn) return;
+    state.quizMode = btn.dataset.mode;
+    document.querySelectorAll("#quiz-mode-group .chip").forEach(c => c.classList.toggle("selected", c === btn));
+  });
+
+  document.getElementById("quiz-count-group").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-count]");
+    if (!btn) return;
+    state.quizCount = Number(btn.dataset.count);
+    document.querySelectorAll("#quiz-count-group .chip").forEach(c => c.classList.toggle("selected", c === btn));
+  });
+
+  // Quiz controls
+  document.getElementById("btn-quiz-quit").addEventListener("click", () => switchView("home"));
+  document.getElementById("btn-quiz-star").addEventListener("click", () => {
+    const w = state.quizQueue[state.quizIndex];
+    if (!w) return;
+    const r = getRec(w.id);
+    r.weak = !r.weak;
+    document.getElementById("btn-quiz-star").classList.toggle("active", r.weak);
+    saveRecords();
+  });
+
+  document.getElementById("btn-retry-wrong").addEventListener("click", () => {
+    startQuiz(state.quizWrongWords.slice());
+  });
+  document.getElementById("btn-retry-same").addEventListener("click", () => startQuiz());
+  document.getElementById("btn-res-home").addEventListener("click", () => switchView("home"));
+
+  // Flashcard controls
+  document.getElementById("btn-fc-home").addEventListener("click", () => switchView("home"));
+  document.getElementById("btn-fc-shuffle").addEventListener("click", () => {
+    state.fcQueue = shuffle(state.fcQueue);
+    state.fcIndex = 0;
+    state.fcFlipped = false;
+    renderFlashcard();
+    showToast("シヤツフルしました");
+  });
+  document.getElementById("flashcard-box").addEventListener("click", e => {
+    if (e.target.closest(".star-btn")) return;
+    state.fcFlipped = !state.fcFlipped;
+    renderFlashcard();
+  });
+  document.getElementById("btn-fc-star").addEventListener("click", () => {
+    const w = state.fcQueue[state.fcIndex];
+    if (!w) return;
+    const r = getRec(w.id);
+    r.weak = !r.weak;
+    document.getElementById("btn-fc-star").classList.toggle("active", r.weak);
+    saveRecords();
+  });
+  document.getElementById("btn-fc-know").addEventListener("click", () => markFlashcard(true));
+  document.getElementById("btn-fc-unknow").addEventListener("click", () => markFlashcard(false));
+  document.getElementById("btn-fc-prev").addEventListener("click", () => {
+    if (state.fcIndex > 0) { state.fcIndex--; state.fcFlipped = false; renderFlashcard(); }
+  });
+  document.getElementById("btn-fc-next").addEventListener("click", () => {
+    if (state.fcIndex < state.fcQueue.length - 1) { state.fcIndex++; state.fcFlipped = false; renderFlashcard(); }
+  });
+  document.getElementById("btn-fc-flip").addEventListener("click", () => {
+    state.fcFlipped = !state.fcFlipped;
+    renderFlashcard();
+  });
+
+  // Red sheet controls
+  document.getElementById("rs-search").addEventListener("input", e => {
+    state.rsSearch = e.target.value;
+    renderRedSheet();
+  });
+  document.getElementById("btn-mask-meaning").addEventListener("click", () => { state.rsMask = "meaning"; renderRedSheet(); });
+  document.getElementById("btn-mask-word").addEventListener("click", () => { state.rsMask = "word"; renderRedSheet(); });
+  document.getElementById("btn-mask-none").addEventListener("click", () => { state.rsMask = "none"; renderRedSheet(); });
+  document.getElementById("btn-rs-weak-only").addEventListener("click", e => {
+    state.rsWeakOnly = !state.rsWeakOnly;
+    e.currentTarget.classList.toggle("btn-primary", state.rsWeakOnly);
+    renderRedSheet();
+  });
+  document.getElementById("btn-rs-note-only").addEventListener("click", e => {
+    state.rsNoteOnly = !state.rsNoteOnly;
+    e.currentTarget.classList.toggle("btn-primary", state.rsNoteOnly);
+    renderRedSheet();
+  });
+  document.getElementById("btn-rs-scope-toggle").addEventListener("click", e => {
+    state.rsUseHomeScope = !state.rsUseHomeScope;
+    e.currentTarget.classList.toggle("btn-primary", state.rsUseHomeScope);
+    e.currentTarget.textContent = state.rsUseHomeScope ? "ホームの絞り込み適用中" : "全語表示中";
+    renderRedSheet();
+  });
+
+  // Backup & Restore
+  document.getElementById("btn-export-download").addEventListener("click", () => {
+    const blob = new Blob([getBackupJson()], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `kobun_tango_1084_backup_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("JSONフアイルをダウンロードしました");
+  });
+
+  document.getElementById("btn-export-copy").addEventListener("click", () => {
+    const json = getBackupJson();
+    const ta = document.getElementById("backup-json-area");
+    ta.value = json;
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("JSONをクリツプボードにコピーしました");
+    } catch (e) {
+      showToast("テキストエリアから手動でコピーしてください");
+    }
+  });
+
+  document.getElementById("btn-import-json").addEventListener("click", () => {
+    const raw = document.getElementById("backup-json-area").value.trim();
+    if (!raw) return showToast("JSONを貼り付けてください");
+    try {
+      const parsed = JSON.parse(raw);
+      const src = (parsed && typeof parsed.records === "object") ? parsed.records : parsed;
+      if (!src || typeof src !== "object") throw new Error("Invalid format");
+      let imported = 0;
+      Object.keys(src).forEach(k => {
+        const entry = src[k];
+        if (!entry || typeof entry !== "object") return;
+        let targetId = WORD_BY_ID.has(k) ? k : null;
+        if (!targetId && /^\d+$/.test(k) && WORDS[Number(k)]) {
+          targetId = WORDS[Number(k)].id;
+        }
+        if (targetId) {
+          records[targetId] = {
+            mastered: Boolean(entry.mastered),
+            weak: Boolean(entry.weak),
+            correct: Math.max(0, Number(entry.correct) || 0),
+            wrong: Math.max(0, Number(entry.wrong) || 0),
+            lastAt: Number(entry.lastAt) || 0
+          };
+          imported++;
+        }
+      });
+      saveRecords();
+      renderStats();
+      showToast(`${imported}語分の学習記録を復元しました`);
+    } catch (e) {
+      showToast("JSONの形式が正しくありません");
+    }
+  });
+
+  document.getElementById("btn-reset-all-data").addEventListener("click", () => {
+    if (confirm("本当にすべての学習記録（習得済・★苦手・正誤履歴）を初期化しますか？")) {
+      records = {};
+      saveRecords();
+      renderStats();
+      showToast("学習記録を初期化しました");
+    }
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener("keydown", e => {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+
+    if (state.view === "quiz" && document.getElementById("quiz-active-area").style.display !== "none") {
+      if (!state.quizAnswered && (state.quizCurrentType === "word2mean_4" || state.quizCurrentType === "mean2word_4")) {
+        if (["1","2","3","4"].includes(e.key)) {
+          handleChoiceAnswer(Number(e.key) - 1);
+        }
+      } else if (state.quizAnswered && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        nextQuizQuestion();
+      }
+    } else if (state.view === "flashcard") {
+      if (e.key === " ") {
+        e.preventDefault();
+        state.fcFlipped = !state.fcFlipped;
+        renderFlashcard();
+      } else if (e.key === "ArrowLeft") {
+        if (state.fcIndex > 0) { state.fcIndex--; state.fcFlipped = false; renderFlashcard(); }
+      } else if (e.key === "ArrowRight") {
+        if (state.fcIndex < state.fcQueue.length - 1) { state.fcIndex++; state.fcFlipped = false; renderFlashcard(); }
+      } else if (e.key === "o" || e.key === "O") {
+        markFlashcard(true);
+      } else if (e.key === "x" || e.key === "X") {
+        markFlashcard(false);
+      }
+    }
+  });
+}
+
+// ============================================================================
+// 起動
+// ============================================================================
+window.addEventListener("DOMContentLoaded", () => {
+  loadRecords();
+  initScopeControls();
+  bindEvents();
+  updateHeaderAndBadges();
+});
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker registration failed:', err));
+  });
+}
+</script>
+</body>
+</html>
